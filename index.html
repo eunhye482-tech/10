@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>현장상점 · 산업안전용품</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#192522;font:16px/1.6 system-ui,sans-serif}button,input,select,textarea{font:inherit}button,.cta{cursor:pointer;border:1px solid #bec8c0;border-radius:7px;padding:.65rem 1rem;background:white;color:inherit;text-decoration:none}button:hover{border-color:#1c694e}button:focus-visible,a:focus-visible{outline:3px solid #478d66;outline-offset:3px}header,main,footer{width:min(1120px,92vw);margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}.brand{font-size:1.55rem;font-weight:900;letter-spacing:-.06em}.hero{background:#172e27;color:white;border-radius:16px;padding:clamp(1.6rem,6vw,5rem);position:relative;overflow:hidden}.hero h1{font-size:clamp(2.25rem,6vw,4.8rem);letter-spacing:-.075em;line-height:1.12;margin:.5rem 0 1rem}.hero p{color:#c5d5cb;margin:0 0 1.7rem}.hero span{color:#daf377;font-weight:750}.cta,.primary{display:inline-block;background:#d9f47c;color:#14291f;border-color:#d9f47c;font-weight:800}.catalog{padding:2.1rem 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.card{background:#fff;border:1px solid #dce3db;border-radius:12px;overflow:hidden}.card img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#fff}.card>div{padding:1rem}.card h3{margin:.25rem 0}.muted,small{color:#54675d}.price{font-size:1.4rem;font-weight:850}.card button{width:100%;margin-top:.8rem}footer{border-top:1px solid #d7e0d7;padding:1rem 0 2rem;color:#54675d}dialog{width:min(720px,94vw);max-height:88vh;border:1px solid #cdd9d0;border-radius:14px;padding:1.25rem}dialog::backdrop{background:#14231dc0}.detail{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.detail img,.extra{width:100%;height:auto}.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1rem}.close{float:right}.line{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-block:.6rem}label{display:block;margin:.5rem 0}input[type=number]{width:5rem}input,select,textarea{border:1px solid #aab9ae;border-radius:5px;padding:.4rem;max-width:100%}textarea{width:100%}[role=status]{min-height:1.6em;color:#246344}@media(max-width:550px){.detail{grid-template-columns:1fr}header button{padding:.4rem .65rem}}
+html{scroll-behavior:smooth}body{background:#f2f5f8;color:#122336;font-family:system-ui,"Malgun Gothic",sans-serif}header{min-height:80px;display:grid;grid-template-columns:1fr auto;gap:1rem}.brand{display:flex;align-items:center;gap:.7rem;letter-spacing:-.055em}.brand b{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:8px;background:#123f65;color:#fff;font:900 1rem system-ui}.masthead{position:sticky;top:0;z-index:2;background:#fff;box-shadow:0 1px 0 #dce5ec}.product-nav{display:flex;gap:.5rem;width:min(1120px,92vw);margin:auto;overflow-x:auto;padding:0 0 .65rem}.product-nav button{white-space:nowrap;background:#f1f5f9;border-color:transparent;border-radius:5px;font-weight:700}.product-nav button[aria-pressed=true],.primary,.cta{background:#123f65;border-color:#123f65;color:#fff}.hero{margin-top:1.4rem;background:radial-gradient(ellipse at 96% 20%,#38728b,transparent 54%),linear-gradient(115deg,#091f38,#143f62);border-radius:12px;padding:clamp(2rem,6vw,5rem)}.hero h1{max-width:17ch}.hero span{color:#aadae4}.hero .cta{background:#fff;border-color:#fff;color:#123f65}.catalog{scroll-margin:10rem}.card{border-color:#dce5ec}.card:hover{box-shadow:0 10px 30px #132b4812}.card button{color:#123f65;font-weight:700}.card img{background:#f8fafc}.intro{position:fixed;inset:0;z-index:5;display:grid;align-items:end;background:#071321;color:white;opacity:1;transition:opacity .35s ease}.intro[hidden]{display:none}.intro.fade{opacity:0;pointer-events:none}.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}.intro::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#071321db,transparent 75%);pointer-events:none}.intro-content{position:relative;z-index:1;padding:clamp(1.25rem,6vw,5rem);display:flex;justify-content:space-between;align-items:end;gap:1rem}.intro-content strong{font-size:clamp(1.65rem,5vw,4.2rem);letter-spacing:-.07em;line-height:1.15}.intro-content button{background:#071321a0;color:white;white-space:nowrap}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{transition:none}}@media(max-width:550px){header{min-height:64px}.hero{margin-top:.8rem}.catalog{scroll-margin:8rem}.intro-content{align-items:start;flex-direction:column}}
+.product-menu{width:min(1120px,92vw);margin:auto;display:flex;align-items:center;overflow-x:auto;padding:.55rem 0;border-top:1px solid #e1eaf0;gap:.45rem}.product-menu button{border:0;background:none;white-space:nowrap;padding:.3rem .6rem;color:#244862;font-weight:650}.product-menu button:hover{text-decoration:underline}.catalog{scroll-margin:13rem}.intro-actions{display:flex;flex-wrap:wrap;gap:.5rem}.intro video{background:#071321 url("safety-poster.jpg") center/cover no-repeat}
+.masthead{background:#102b30;color:#f7faf8}
+.masthead header{min-height:104px;grid-template-columns:1fr auto auto}
+.masthead .brand{color:inherit;text-decoration:none}
+.masthead .brand b{background:#d8f68c;color:#102b30}
+.masthead .product-nav{align-items:center;padding:.65rem 0;border-top:1px solid #ffffff30}
+.masthead .product-nav :is(a,button){border:0;border-radius:4px;background:transparent;color:#fff;text-decoration:none;white-space:nowrap;font-weight:700;padding:.6rem .75rem}
+.masthead .product-nav :is([aria-current=page],[aria-pressed=true]){background:#d8f68c;color:#102b30}
+.masthead .product-menu{border-color:#ffffff30}
+.masthead .product-menu button{color:#e0ede8}
+.masthead .shop-search{display:flex;gap:.4rem;margin:0;align-items:center}
+.masthead .shop-search input{background:#fff;color:#102b30;width:min(25vw,18rem)}
+.masthead .shop-search button{white-space:nowrap}
+.content-page{width:min(1120px,92vw);margin:2rem auto 3rem;scroll-margin-top:14rem}
+.content-heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;border-bottom:1px solid #b9cbc2;padding-bottom:.9rem}
+.content-heading h1,.content-heading h2{font-size:clamp(1.7rem,4vw,2.75rem);margin:0;line-height:1.2;letter-spacing:-.06em}
+.content-heading a{color:#163f3c}
+.content-page [aria-pressed=true]{background:#173e3d;color:white}
+.content-page .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.content-page .card>div{padding:1.4rem}
+.content-page .card{border-top:4px solid #8db75e}
+.description-images{max-width:848px;margin-inline:auto}
+.description-images p{white-space:pre-wrap;overflow-wrap:anywhere}
+#catalogPages[hidden]{display:none}
+body:has(#store-content:target) .storefront-home{display:none}
+body:has(#store-content:target) .product-nav [data-category]{background:transparent;color:#fff}
+body:has(#store-content:target) .product-nav [href="#store-content"]{background:#d8f68c;color:#102b30}
+@media(max-width:620px){
+  .masthead header{min-height:auto;grid-template-columns:1fr auto;gap:.65rem}
+  .masthead .shop-search{grid-row:2;grid-column:1/-1}
+  .masthead .shop-search input{flex:1;width:auto}
+  .content-page{scroll-margin-top:16rem}
+}
+</style>
+<div class="intro" id="intro" hidden>
+  <video id="introVideo" muted playsinline preload="none" poster="safety-poster.jpg" aria-hidden="true"></video>
+  <div class="intro-content"><strong>안전은 준비에서<br>시작됩니다</strong><div class="intro-actions"><button id="playIntro" hidden>영상 재생</button><button id="skipIntro">건너뛰기</button></div></div>
+</div>
+<div id="shop">
+<div class="masthead">
+<header>
+  <a class="brand" href="#shop"><b aria-hidden="true">H</b>현장상점</a>
+  <form class="shop-search" id="productSearchForm" role="search"><input id="productSearch" type="search" aria-label="상품 검색" placeholder="상품명 또는 규격"><button>검색</button></form>
+  <button id="cartButton">장바구니 (0)</button>
+</header>
+<nav class="product-nav" aria-label="쇼핑 메뉴" id="productNav"><button data-category="전체" aria-pressed="true">전체상품</button><button data-category="개인보호구" aria-pressed="false">개인보호구</button><button data-category="도로안전" aria-pressed="false">도로안전</button><button data-category="용접안전" aria-pressed="false">용접안전</button><a href="#store-content">쇼핑 콘텐츠</a><button data-shop-action="lookup">주문·배송 조회</button><button data-shop-action="question">상품 문의</button><button data-shop-action="review">리뷰 작성</button></nav>
+<nav class="product-menu" aria-label="제품 바로가기" id="productMenu"></nav>
+</div>
+<main>
+<div class="storefront-home">
+<section class="hero"><span>산업안전용품</span><h1>현장의 안전을<br>준비하는 곳</h1><p>개인 보호구부터 도로·용접 안전용품까지.</p><a class="cta" href="#catalog">전체 제품 보기</a></section>
+<section class="catalog" id="catalog"><div class="toolbar"><h2>상품 목록</h2><label>카테고리 <select id="category"><option>전체</option><option>개인보호구</option><option>도로안전</option><option>용접안전</option><option>사무용품</option><option>로프·타포린</option><option>수상안전</option><option>안전화</option><option>보관·정리</option><option>소방·구급</option><option>계절용품</option><option>공사안전</option></select></label></div><p id="productCount" aria-live="polite"></p><div class="grid" id="products"></div><nav id="catalogPages" class="actions" aria-label="상품 목록 페이지" hidden><button id="previousProducts">이전</button><span id="pageLabel"></span><button id="nextProducts">다음</button></nav></section>
+</div>
+<section class="content-page" id="store-content" aria-labelledby="content-title">
+  <div class="content-heading"><h2 id="content-title">쇼핑 콘텐츠</h2><a href="#catalog">상품 목록 보기</a></div>
+  <div class="actions" id="postTabs"><button data-post-kind="content" aria-pressed="true">기획전·혜택</button><button data-post-kind="notice" aria-pressed="false">공지사항</button><button data-post-kind="review" aria-pressed="false">구매 리뷰</button></div>
+  <div id="storePosts" class="grid"></div>
+</section>
+</main>
+<footer>개인용 쇼핑몰 시안 · 영상 출처 <a href="https://mixkit.co/free-stock-video/man-puts-on-hard-hat-1440/">Mixkit</a> · <button id="replayIntro">인트로 다시 보기</button></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"><form method="dialog"><button class="close" aria-label="닫기">닫기</button></form><div id="panel"></div><p id="status" role="status"></p></dialog>
+</div>
+<script src="product-details.js"></script>
+<script>
+const cdn = "https://shop-phinf.pstatic.net/";
+
+let products = [
+  {id:"13827047601", name:"듀폰 타이벡 500 방진복", category:"개인보호구", desc:"뉴워크맨 플러스 · 원피스형", specs:[["브랜드","듀폰"],["제품명","타이벡 500 뉴워크맨 플러스"],["형태","원피스형 방진복"]], price:7550, delivery:4000, image:"20261022_9/1792659437846AhfvI_JPEG/47333892760298249_1300147155.jpg?type=o1000_webp", detail:"20261022_124/17926594661446yM7o_JPEG/%ED%83%80%EC%9D%B4%EB%B2%A1500%EC%83%81%EC%84%B8.jpg?type=w848"},
+  {id:"13794448096", name:"제설함 250L", category:"도로안전", desc:"염화칼슘·모래 보관용 · 상호 추가 가능", specs:[["용량","250L"],["구성","소형 제설함 1개"],["보관 용도","제설용 염화칼슘·모래"],["주문제작","상호 추가 가능"]], price:106000, delivery:20000, image:"20261006_175/1791277365973WR6fn_JPEG/125410151123949030_1506951524.jpg?type=o1000_webp"},
+  {id:"13667221167", name:"노란 용접방화포", category:"용접안전", desc:"0.88T × 1m × 20m", price:690000, delivery:10000, image:"20260716_187/1784183503012bWL79_PNG/1373865833117332_2031813403.png?type=o1000_webp", detail:"20260716_60/1784184462061eIuxv_PNG/%EB%8C%80%EC%A7%80_1norang_xiangxi.png?type=w848"},
+  {"id":"13821287433","name":"3M 슈퍼그립 200 코팅 안전장갑","category":"개인보호구","desc":"","price":1960,"delivery":3500,"image":"20261022_282/1792633594442tSNJY_JPEG/18400368481373880_1755379376.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13751235230","name":"안전관리자·신호수 식별 완장","category":"공사안전","desc":"","price":2500,"delivery":4000,"image":"20260928_25/1790579778941tA6SG_JPEG/124712612046955648_912598732.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13936386185","name":"사랑해핫팩 140g 10개입","category":"계절용품","desc":"","price":10000,"delivery":3000,"image":"20261209_93/1796790474574bNei6_JPEG/110726155500308546_950549761.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13780249680","name":"에버그린 크린탑 C650V 방진마스크 120개입","category":"개인보호구","desc":"","price":182900,"delivery":0,"image":"20260929_24/1790661742388rGIpg_JPEG/41022015394852189_1846585200.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13737083316","name":"NK 용접방화포 3.5T × 1m × 20m","category":"용접안전","desc":"","price":407000,"delivery":0,"image":"20261102_299/1793550993454GY6F9_JPEG/127683806722509386_2125301734.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13666750370","name":"화재감시자 가방 백팩","category":"소방·구급","desc":"","price":8900,"delivery":3000,"image":"20260716_14/1784167416562Gsdp6_JPEG/118300249981272765_167667699.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13743855081","name":"철제 철망 분리수거함 1구","category":"보관·정리","desc":"","price":34000,"delivery":10000,"image":"20260930_239/1790726176288JuB1r_JPEG/141670045206599781_1495161761.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13645617382","name":"접이식 4단 용접 불티방지커버","category":"용접안전","desc":"","price":260000,"delivery":10000,"image":"20260707_161/1783385561752yGzgP_PNG/117518396843009799_778773405.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13854155077","name":"3M 8822 1급 방진마스크 낱개","category":"개인보호구","desc":"","price":1390,"delivery":3500,"image":"20261105_69/17938669184799QQrH_JPEG/128042143426492298_1989829852.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13854139101","name":"3M 8822 1급 방진마스크 10개입","category":"개인보호구","desc":"","price":13900,"delivery":3500,"image":"20261105_54/17938665239449uMV4_JPEG/15226975062197852_1789864662.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13853276588","name":"형광연두 겨울 패딩 신호수 조끼","category":"계절용품","desc":"","price":16500,"delivery":4000,"image":"20261105_131/1793844737750Gx7QU_JPEG/45417374864322521_510458657.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13848413235","name":"워킷 WK-171S 다이얼 안전화","category":"안전화","desc":"","price":93500,"delivery":4000,"image":"20261103_241/1793682833672sDsPV_JPEG/20664206519307391_2001283020.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13645635487","name":"TC 망사 안전조끼 포켓 여름작업조끼 (6색)","category":"개인보호구","desc":"","price":5500,"delivery":4000,"image":"20260707_81/1783389104546oiE60_PNG/116797314414705046_274148957.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13643835614","name":"폭이좁은 스카이각반 고급형 공사장 각반","category":"개인보호구","desc":"","price":450,"delivery":3000,"image":"20260707_210/1783389380853eBcdP_PNG/117522238855686646_2021232281.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13641967486","name":"적색 신호수조끼 신호수인쇄 TC망사 안전조끼","category":"개인보호구","desc":"","price":7300,"delivery":4000,"image":"20260707_144/1783389248725mmubN_PNG/117522141766398989_693214314.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13640480476","name":"폰터스 PF-204 팽창식구명조끼 국제레져 낚시조끼 해상용","category":"수상안전","desc":"","price":87000,"delivery":4000,"image":"20260622_183/17821342834211G4A9_PNG/36580696245520721_2041865756.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13640267479","name":"폰터스 PL-9500 팽창식구명조끼 국제레져 낚시조끼 해상용","category":"수상안전","desc":"","price":102800,"delivery":4000,"image":"20260622_295/1782131597392NgYqL_PNG/696668517726136_133161793.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13640236341","name":"폰터스 PL-9600 팽창식구명조끼 국제레져 낚시조끼 해상용","category":"수상안전","desc":"","price":102800,"delivery":4000,"image":"20260622_235/1782131002719VH3z1_PNG/111492620246017014_149064613.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13636447167","name":"15종 구급함 약통 응급처치키트 구급상자 (2호)","category":"소방·구급","desc":"","price":22000,"delivery":4000,"image":"20260707_258/178339023507649knP_PNG/53898272118236432_1682913972.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13622416907","name":"구명환 국산구명환 구명부환 구명튜브 72cm KOMSA 인증품","category":"수상안전","desc":"","price":36500,"delivery":4000,"image":"20260707_124/1783386566270R7Ydl_PNG/53894603378467422_740718829.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13622001874","name":"빨강 적색 PP안전로프 16mm x 100m 1롤","category":"로프·타포린","desc":"","price":54500,"delivery":4000,"image":"20260707_300/1783386897581H5qMb_PNG/7759380761036046_1301462640.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13834143683","name":"마이핫 보온 그린 핫팩 160g 10개입","price":6300,"delivery":4000,"image":"20261027_2/1793067136122gEIUv_JPEG/35680353034793739_94850012.jpg?type=f500_500_webp","category":"계절용품","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13893474670","name":"KFI 인증 용접방화포 5m","price":135000,"delivery":0,"image":"20261124_122/17954904599946R3T2_JPEG/12817886775514945_71251582.jpg?type=f500_500_webp","category":"용접안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13910003986","name":"접근금지 안전띠 10cm × 200m","price":4100,"delivery":4000,"image":"20261130_230/1796023790158XY1aC_JPEG/7819804921347197_173523961.jpg?type=f500_500_webp","category":"로프·타포린","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13684564872","name":"1구 조립완성형 락카보관함 500 × 400 × H550","price":87000,"delivery":7000,"image":"20260903_159/1788419741969hpW6z_JPEG/122552514121609998_802312818.jpg?type=f500_500_webp","category":"보관·정리","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13871321744","name":"KFI 인증 골대형 용접 불티방지커버 블랙","price":70000,"delivery":5000,"image":"20261113_38/1794536001539NLSUt_JPEG/31535269509198210_1466436229.jpg?type=f500_500_webp","category":"용접안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13737025113","name":"뉴클 신형 클램프 캡 100개입","price":23000,"delivery":4000,"image":"20261102_267/1793550721731QgXeY_JPEG/48116969671811860_501796478.jpg?type=f500_500_webp","category":"공사안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13684572620","name":"3구 조립완성형 락카보관함 500 × 400 × H1250","price":263000,"delivery":25000,"image":"20260903_190/1788419852340lz0ag_JPEG/957345207555262_1902640517.jpg?type=f500_500_webp","category":"보관·정리","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13684571683","name":"2구 조립완성형 락카보관함 500 × 400 × H900","price":171000,"delivery":15000,"image":"20260903_127/1788419902083yamip_JPEG/122552675193183609_560069092.jpg?type=f500_500_webp","category":"보관·정리","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13931354894","name":"미니 A형 미끄럼주의 입간판","price":4600,"delivery":3500,"image":"20261207_201/1796608547257dY0IS_JPEG/141938223068179427_1064428613.jpg?type=f500_500_webp","category":"공사안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13916060719","name":"네오 히트 윈터 방한 귀마개 블랙","price":2200,"delivery":3500,"image":"20261202_9/1796184125848eIVl0_JPEG/25192146969737395_13888732.jpg?type=f500_500_webp","category":"계절용품","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13907476265","name":"차단기 바 진입금지 안내표지 900 × 200","price":11000,"delivery":3500,"image":"20261128_52/1795853401486gA50X_JPEG/79664300367383397_778866875.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13903394897","name":"듀폰 타이벡 500 뉴워크맨 플러스 방진복 50개입","price":377000,"delivery":4000,"image":"20261128_173/1795838599789oiJHj_JPEG/79649498681152581_1377296632.jpg?type=f500_500_webp","category":"개인보호구","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13898540460","name":"고체연료 받침대 미니 화로대","price":29700,"delivery":7000,"image":"20261126_79/179568066154592EvC_JPEG/129813629675267903_1732486809.jpg?type=f500_500_webp","category":"공사안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13866490191","name":"접이식 안전 바리케이드 노란색 중형","price":30000,"delivery":7000,"image":"20261111_230/1794364754290rroQW_JPEG/128497725622756428_1694702656.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13864340803","name":"접이식 안전 바리케이드 적색 대형","price":52000,"delivery":7000,"image":"20261110_118/1794283127885ffq1E_JPEG/33618399719206818_50085504.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13862178813","name":"NK 미니 자석 경광봉 29cm 4모드","price":5600,"delivery":4000,"image":"20261109_202/17941970028863sO2Y_JPEG/23237573683346967_1862015770.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13862168238","name":"NK 롱슬림 고속도로형 신호봉 86.5cm","price":5400,"delivery":4000,"image":"20261109_293/1794196590862smfQI_JPEG/14868437523636802_428522129.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13862054843","name":"NK 표준형 점멸 신호봉 53cm","price":2900,"delivery":4000,"image":"20261109_99/1794196389396asG6e_JPEG/74773944072449401_1021934381.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13848405476","name":"워킷 WK-166N 다이얼 안전화","price":93500,"delivery":4000,"image":"20261103_54/17936829576934ST3P_JPEG/127815806359390515_664534224.jpg?type=f500_500_webp","category":"안전화","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13847685609","name":"사랑해핫팩 하트 선물 세트 140g 20개입","price":15300,"delivery":3500,"image":"20261103_142/1793662113912wdFoB_JPEG/10067345566598192_897354738.jpg?type=f500_500_webp","category":"계절용품","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13844391157","name":"폴리가드 8338 특급 방진마스크 10개입","price":27000,"delivery":4000,"image":"20261102_32/1793586258688HYOdM_JPEG/8296157492085141_1142910426.jpg?type=f500_500_webp","category":"개인보호구","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13844388393","name":"폴리가드 8338 특급 방진마스크 낱개","price":2700,"delivery":3500,"image":"20261102_139/1793586113255IvgsE_JPEG/127718961045823092_1054421257.jpg?type=f500_500_webp","category":"개인보호구","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13844369743","name":"폴리가드 2484 1급 방진마스크 10개입","price":18500,"delivery":4000,"image":"20261102_176/17935856202845JwoF_JPEG/127760845232568966_775485899.jpg?type=f500_500_webp","category":"개인보호구","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13844365374","name":"폴리가드 2484 1급 방진마스크 낱개","price":1850,"delivery":3500,"image":"20261102_276/1793585203717QqVQQ_JPEG/36599781548072258_670472487.jpg?type=f500_500_webp","category":"개인보호구","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13843796486","name":"K2 이지웜장갑2 방한 장갑 블랙","price":19600,"delivery":3500,"image":"20261102_41/1793548661326h52P3_JPEG/143032254159632698_1574059983.jpg?type=f500_500_webp","category":"계절용품","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13843726370","name":"K2 겨울 방한 귀마개 블랙","category":"계절용품","desc":"","price":4880,"delivery":3500,"image":"20261102_294/1793549279490kYAAk_JPEG/127682215610780753_122440624.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13843660795","name":"K2 기모 넥게이터 넥워머 블랙","category":"계절용품","desc":"","price":9800,"delivery":3500,"image":"20261102_59/1793549597332nNMzK_JPEG/48077200909892615_946249831.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13839919512","name":"국산 천장부착 자동확산소화기 3kg","category":"소방·구급","desc":"","price":23000,"delivery":4000,"image":"20261030_120/1793331140940onlPF_JPEG/142814733793460058_1726456711.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13839824285","name":"사각 대형 주차금지콘 주황색","category":"도로안전","desc":"","price":17000,"delivery":8000,"image":"20261030_261/17933275048966Xqkl_JPEG/142811097632115454_533884979.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13838387182","name":"몽크로스 겨울 작업 발열조끼","category":"계절용품","desc":"","price":79000,"delivery":4000,"image":"20261030_176/1793322275721sTPPv_JPEG/8032174520556430_1208850947.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13836580039","name":"BT 아시바 전도방지대 비계 지지대 PT 아웃트리거","category":"공사안전","desc":"","price":19500,"delivery":7000,"image":"20261028_216/1793178541254SL4DK_JPEG/47852996224534210_1210334793.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13834711966","name":"사각 걸이형 용접우산 불티방지커버 회색","category":"용접안전","desc":"","price":39000,"delivery":5000,"image":"20261027_130/17930874071889b0QK_JPEG/35700624108624367_79590182.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13834704213","name":"원형 걸이형 용접우산 불티방지커버 회색","category":"용접안전","desc":"","price":39000,"delivery":5000,"image":"20261027_292/1793086692396axyoq_JPEG/47761147345516274_919603684.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13833062247","name":"원형 주차금지콘 오뚜기 주황색","category":"도로안전","desc":"","price":16500,"delivery":8000,"image":"20261026_211/1793009325627FEDHI_JPEG/10210287398205108_318740791.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13832468234","name":"마이핫 보온대 대용량 핫팩 160g 10개입","category":"계절용품","desc":"","price":7500,"delivery":4000,"image":"20261027_194/1793067342200XDxt6_JPEG/7303937338895447_1391772049.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13824864069","name":"H빔용 웨빙띠 클립","category":"로프·타포린","desc":"","price":9900,"delivery":4000,"image":"20261021_121/1792554327163dpTLG_JPEG/126687229230293615_1044195268.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13820876229","name":"접이식 칼라콘 H400 소형","category":"도로안전","desc":"","price":5400,"delivery":4000,"image":"20261019_74/1792382534527JXgV2_JPEG/9583496433949492_1164168829.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13794643250","name":"위험표시 양면 오각타포린 중국어·베트남어 끈 포함 100매","category":"로프·타포린","desc":"","price":29500,"delivery":4000,"image":"20261006_57/1791281832374exGDS_JPEG/82625698641724088_1320686571.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13794444065","name":"제설함 400L 대형 상호 추가 가능","category":"도로안전","desc":"","price":140000,"delivery":25000,"image":"20261006_105/1791257666963MskKA_JPEG/30858874973379526_1638798939.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13791468025","name":"혹한기 한파예방 방한용품 6종 키트","category":"계절용품","desc":"","price":11000,"delivery":4000,"image":"20261202_36/1796175813369p5T5y_JPEG/14939600231232901_1393387151.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13785001008","name":"르까프 LS-B61 경량 다이얼 안전화","category":"안전화","desc":"","price":72000,"delivery":4000,"image":"20261002_5/1790909360908NdJRX_JPEG/63841492177812113_2144584468.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13784990190","name":"르까프 LS-B41 경량 다이얼 안전화","category":"안전화","desc":"","price":68000,"delivery":4000,"image":"20261002_35/1790908175412qvyKN_JPEG/28656554184725981_2023057686.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13780285432","name":"크린탑 C850V 특급 방진마스크 밸브형 120개입","category":"개인보호구","desc":"","price":348000,"delivery":4000,"image":"20260929_203/1790663294906dkWrV_JPEG/13216576028963141_1856658337.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13780279926","name":"크린탑 C850V 특급 방진마스크 밸브형 10개입","category":"개인보호구","desc":"","price":29000,"delivery":3500,"image":"20260929_171/17906631360920VUOr_JPEG/32044536861065898_316738227.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13780276788","name":"크린탑 C850V 특급 방진마스크 밸브형 낱개","category":"개인보호구","desc":"","price":2900,"delivery":3500,"image":"20260929_134/1790663066008yzgHT_JPEG/104598746923137932_1066494471.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13780274322","name":"크린탑 C800V 특급 방진마스크 밸브형 120개입","category":"개인보호구","desc":"","price":288000,"delivery":4000,"image":"20260929_17/1790663734715X0qi8_JPEG/18077588800942554_2058696097.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13780265993","name":"크린탑 C800V 특급 방진마스크 밸브형 10개입","category":"개인보호구","desc":"","price":24000,"delivery":3500,"image":"20260929_10/1790663745656iOlG6_JPEG/37408751003067220_1562419441.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13780264621","name":"크린탑 C800V 특급 방진마스크 밸브형 낱개","category":"개인보호구","desc":"","price":2400,"delivery":3500,"image":"20260929_220/1790663757640Sq0Uf_JPEG/124796628751182488_1973072908.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13780262856","name":"크린탑 C750V 1급 방진마스크 120개입","category":"개인보호구","desc":"","price":230000,"delivery":4000,"image":"20260929_192/1790662598000X2sx6_JPEG/13319010302140738_1045060789.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13780261025","name":"크린탑 C750V 1급 방진마스크 10개입","category":"개인보호구","desc":"","price":19500,"delivery":3500,"image":"20260929_300/1790662281719v5SF1_JPEG/13215562806407735_238123291.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13780259389","name":"크린탑 C750V 1급 방진마스크 낱개","category":"개인보호구","desc":"","price":1950,"delivery":3500,"image":"20260929_92/1790662159260GjVB1_JPEG/49040255508203951_162283524.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13780247461","name":"크린탑 C650V 1급 방진마스크 10개입","category":"개인보호구","desc":"","price":15700,"delivery":3500,"image":"20260929_112/1790661533553bYe4m_JPEG/37406538905991087_865429881.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13780115344","name":"크린탑 C650V 1급 방진마스크 낱개","category":"개인보호구","desc":"","price":1570,"delivery":3500,"image":"20260929_85/1790649478290REHpS_JPEG/7343974072295133_193389754.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13762117879","name":"야적용 천막 20m × 20m 네이비","category":"공사안전","desc":"","price":88000,"delivery":5000,"image":"20260915_158/1789459235706Ag0xl_JPEG/123592073835408204_823505123.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13762117878","name":"야적용 천막 15m × 20m 네이비","category":"공사안전","desc":"","price":66000,"delivery":5000,"image":"20260915_210/1789459231454GShia_JPEG/140403100375870871_200748157.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13762117877","name":"야적용 천막 15m × 15m 네이비","category":"공사안전","desc":"","price":49500,"delivery":5000,"image":"20260915_196/1789459191807d25Xy_JPEG/123592025291772621_380131880.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13762117876","name":"야적용 천막 10m × 20m 네이비","category":"공사안전","desc":"","price":44000,"delivery":5000,"image":"20260915_288/1789459222812ImWqr_JPEG/32411980010603938_1246910800.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13762117875","name":"야적용 천막 10m × 15m 네이비","category":"공사안전","desc":"","price":33000,"delivery":5000,"image":"20260915_54/17894591864952pnsD_JPEG/140403055419821722_1433125699.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13762117874","name":"야적용 천막 10m × 10m 네이비","category":"공사안전","desc":"","price":22000,"delivery":5000,"image":"20260915_48/1789458887786fsDU8_JPEG/123591725894322181_2070791796.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13762117873","name":"야적용 천막 5m × 10m 네이비","category":"공사안전","desc":"","price":11000,"delivery":5000,"image":"20260915_131/1789458884023w3Stl_JPEG/123591824768479128_94515943.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13762117872","name":"야적용 천막 5m × 5m 네이비","category":"공사안전","desc":"","price":5500,"delivery":5000,"image":"20260915_234/1789458877311pHPhN_JPEG/123591812415662960_354617685.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13762078280","name":"안전웨빙띠 27mm × 100m 1롤","category":"로프·타포린","desc":"","price":35000,"delivery":4000,"image":"20260915_205/1789452429275iJ5Vm_JPEG/100346109553499373_1903645991.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13762070465","name":"접근금지 안전웨빙띠 38·48mm × 100m","category":"로프·타포린","desc":"","price":21000,"delivery":5000,"image":"20260915_56/1789455265137JcF7N_JPEG/123588098611177007_566747612.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13755395104","name":"텐텐지 야적용 천막 5m × 5m 사이즈 선택형","category":"공사안전","desc":"","price":5500,"delivery":5000,"image":"20260911_33/1789105321352AO2oQ_JPEG/19510974130125434_1993264905.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13753101817","name":"고급 산업용 안전각반 발목밴드","category":"개인보호구","desc":"","price":600,"delivery":3000,"image":"20260909_183/1788944109046CuqOV_JPEG/123076882138896145_1704952985.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13751453502","name":"신호수 세트 인쇄조끼·안전모·신호봉","category":"도로안전","desc":"","price":18000,"delivery":4000,"image":"20260908_147/1788848651797lWGkm_JPEG/51829754571854690_765518286.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13751275149","name":"폰터스 돌핀 팽창식 자동 구명조끼","category":"수상안전","desc":"","price":85000,"delivery":4000,"image":"20260908_73/1788840784202f0YIC_JPEG/59367639009904436_1286693683.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13747635207","name":"접이식 휴대용 미니 확성기 사이렌","category":"공사안전","desc":"","price":5900,"delivery":4000,"image":"20260905_107/178857520157531Gxw_JPEG/22444002500959427_1309942064.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13742611949","name":"노란색 소화기 점검표 양면인쇄 고정끈 포함","category":"소방·구급","desc":"","price":1000,"delivery":3000,"image":"20260902_233/1788352606865XrWG7_JPEG/15766460955518379_2108077905.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13742012115","name":"소화기 사용법·점검표 양면인쇄 고정끈 포함","category":"소방·구급","desc":"","price":1000,"delivery":3000,"image":"20260902_190/1788334017353YhG3E_JPEG/44749246478892760_1005689208.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13739666504","name":"휴대용 산소캔 816mL","category":"소방·구급","desc":"","price":4500,"delivery":3500,"image":"20260831_294/1788163220310JTNow_JPEG/33482400230234679_125858874.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13739350242","name":"뉴클 신형 클램프 캡 낱개","category":"공사안전","desc":"","price":300,"delivery":3000,"image":"20260831_108/1788139124579nbHzU_JPEG/19350425420725367_229857311.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13735907688","name":"도로통제 칼라콘 H680 주황색","category":"도로안전","desc":"","price":3400,"delivery":4000,"image":"20260827_140/1787814647765FjcdA_JPEG/118601927576806391_1213327876.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13734628272","name":"질식위험공간 출입금지 오각타포린 최소 10장","category":"로프·타포린","desc":"","price":4000,"delivery":3000,"image":"20260826_201/1787713949986gXNpE_JPEG/4110023102643320_2081706189.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13732751923","name":"국산 산업현장용 소화기 20kg","category":"소방·구급","desc":"","price":143000,"delivery":10000,"image":"20260824_110/178755574364686y6D_JPEG/54968006754207329_355367058.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13732743793","name":"국산 분말소화기 4.5kg","category":"소방·구급","desc":"","price":30000,"delivery":4000,"image":"20260824_28/1787555244603NMdPX_JPEG/73116109447018088_1801485984.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13732739076","name":"국산 분말소화기 3.3kg","category":"소방·구급","desc":"","price":18700,"delivery":4000,"image":"20260824_288/1787557560108dsmYA_JPEG/101493241014214936_766620403.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13706545994","name":"NK 3.3kg 소화기 받침대","category":"소방·구급","desc":"","price":1900,"delivery":3000,"image":"20260807_237/1786092712423k19sF_JPEG/88036726215218724_546900495.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13705590029","name":"L자형 스틸 소화기 걸이 피스 포함","category":"소방·구급","desc":"","price":300,"delivery":3000,"image":"20260807_266/17860690137243FEFz_JPEG/16415752404521290_854222814.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13702612739","name":"제한하중·최대적재하중 오각타포린 노랑 최소 10장","category":"로프·타포린","desc":"","price":4000,"delivery":3000,"image":"20260806_127/1785985977126wpLAJ_JPEG/70358394243910576_730621665.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13689186185","name":"형광 노란색 주차금지 플라스틱 체인 8mm × 50m","category":"도로안전","desc":"","price":22000,"delivery":5000,"image":"20260731_66/17854643307576hPRD_PNG/34616686890328392_1486440797.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13689111174","name":"삼발이 전선거치대 주황색 고무캡 포함","category":"공사안전","desc":"","price":11000,"delivery":8000,"image":"20260731_152/1785460769968GWVmM_PNG/130805361564723778_1342692391.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13688430152","name":"포스트바 32·42·48파이 높이 1500","category":"공사안전","desc":"","price":5000,"delivery":11000,"image":"20260731_141/1785454490337LFHCw_PNG/32024040337107710_1507334237.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13688411517","name":"공사장 가림막 펜스 높이 1200·1500·1800","category":"공사안전","desc":"","price":33000,"delivery":100000,"image":"20260731_148/1785455609894ptr0D_PNG/130800201463679926_343538358.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13686599428","name":"앙카식 지주 적색 U볼트·나비너트 포함","category":"공사안전","desc":"","price":9000,"delivery":6000,"image":"20260731_217/17854554740615wNol_PNG/121502349855598491_1035592918.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13686594011","name":"A형 클램프 바리케이드 철제클립 펜스","category":"공사안전","desc":"","price":20000,"delivery":100000,"image":"20260731_183/1785456759732kyzVm_PNG/119589694879124451_183781370.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13685527417","name":"화재감시자 키트 K세트 8종·9종","category":"소방·구급","desc":"","price":137000,"delivery":5000,"image":"20260729_273/1785296599467zmDs1_PNG/8250239301448123_317011486.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13685498051","name":"화재감시자 키트 N세트 8종·9종","category":"소방·구급","desc":"","price":92000,"delivery":5000,"image":"20260729_17/1785296582517whx8L_PNG/119429414642236018_1112256020.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13678271883","name":"트렉스타 CU-76W 제니스 6인치 다이얼 안전화","category":"안전화","desc":"","price":99000,"delivery":0,"image":"20260723_267/1784778065169Y5zV9_PNG/4540733208081333_471584721.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13678136961","name":"원형 PC 도로반사경 800·1000","category":"도로안전","desc":"","price":45000,"delivery":5000,"image":"20260731_98/1785454418777oCKGc_PNG/34606774898707218_1892441821.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13676615097","name":"튜브형 사다리 낙상경보기 2가지 사이즈","category":"공사안전","desc":"","price":2300,"delivery":4000,"image":"20260722_71/1784696462840uyRRe_PNG/118829346855011585_506018406.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13673631787","name":"듀얼팬 여름 쿨링조끼 배터리 포함","category":"계절용품","desc":"","price":75000,"delivery":5000,"image":"20260720_241/1784533966293PFdtm_PNG/1793521825192007_858838182.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13661079587","name":"A4 투명 끈 묶음 파일봉투 20개입","category":"사무용품","desc":"","price":12000,"delivery":3000,"image":"20260714_160/1783986333820PvJYE_PNG/47650581923258168_1340454969.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13660948559","name":"A4 투명 똑딱이 파일봉투 20개입","category":"사무용품","desc":"","price":12000,"delivery":3000,"image":"20260714_6/1783986296894WpS6P_PNG/4029267714288893_1285413259.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13660759449","name":"원터치 사다리 전도방지대 아웃트리거 4개입","category":"공사안전","desc":"","price":24000,"delivery":4000,"image":"20261012_73/1791768648792sItdK_JPEG/60193243904918740_1668932122.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13658163268","name":"형광 PP 안전로프 16mm × 120m 1롤","category":"로프·타포린","desc":"","price":66000,"delivery":4000,"image":"20261116_253/1794819503097c6qTT_JPEG/128952417342174862_2100650064.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13658157590","name":"형광 PP 안전로프 12·14mm 1롤","category":"로프·타포린","desc":"","price":35200,"delivery":4000,"image":"20261116_142/1794819709408wA00v_JPEG/41453510682986480_1308197842.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13658155912","name":"형광 PP 안전로프 8·10mm 1롤","category":"로프·타포린","desc":"","price":16500,"delivery":4000,"image":"20261116_264/1794819821939HYiyV_JPEG/128952736176255675_1829904128.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13658088405","name":"타이거 PP 안전로프 주황·검정 16mm × 120m","category":"로프·타포린","desc":"","price":66000,"delivery":6000,"image":"20261117_23/1794880222016QSkNq_JPEG/31879490004819134_1965431250.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13658080711","name":"타이거 PP 안전로프 주황·검정 12·14mm","category":"로프·타포린","desc":"","price":35200,"delivery":6000,"image":"20261117_14/17948803406559NUj1_JPEG/26429429469886666_1163762975.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13658073329","name":"타이거 PP 안전로프 주황·검정 8·10mm","category":"로프·타포린","desc":"","price":16500,"delivery":6000,"image":"20261117_104/1794880379421RzSQA_JPEG/31879647418737080_205262789.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13657883835","name":"KFI 인증 용접방화포 회색 0.9T × 1m × 20m","category":"용접안전","desc":"","price":710000,"delivery":10000,"image":"20261130_190/1796028199465whrz3_PNG/7921411459197696_1787805346.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13654851739","name":"KFI 인증 골대형 용접 불티방지커버 회색","category":"용접안전","desc":"","price":98000,"delivery":5000,"image":"20261113_135/1794554297590K50d3_JPEG/20047627709375586_1286348592.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13645668179","name":"상호 인쇄 여름 TC 망사 작업조끼 6색","category":"개인보호구","desc":"","price":7300,"delivery":4000,"image":"20260729_8/1785287391814H9bbK_PNG/37495185514443979_1783465843.png?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13640132853","name":"KFI 인증 용접방화포 검정 3T × 1m × 20m","category":"용접안전","desc":"","price":407000,"delivery":0,"image":"20260805_98/1785910026004L6GJK_JPEG/22364398818769654_878551428.jpg?type=f500_500_webp","stock":0,"stockUnverified":true}
+];
+const money = amount => amount.toLocaleString("ko-KR") + "원";
+const catalog = document.querySelector("#products");
+const category = document.querySelector("#category");
+const productSearch = document.querySelector("#productSearch");
+const dialog = document.querySelector("#dialog");
+const panel = document.querySelector("#panel");
+const status = document.querySelector("#status");
+const cartButton = document.querySelector("#cartButton");
+const cart = new Map();
+const categoryButtons = [...document.querySelectorAll("[data-category]")];
+const imageUrl = image => image.startsWith("https://") ? image : cdn + image;
+const catalogPages = document.querySelector("#catalogPages");
+const previousProducts = document.querySelector("#previousProducts");
+const nextProducts = document.querySelector("#nextProducts");
+const productsPerPage = 24;
+let catalogPage = 1;
+catalogPages.style.setProperty("align-items", "center");
+previousProducts.onclick = () => { catalogPage--; renderCatalog(); catalog.scrollIntoView(); };
+nextProducts.onclick = () => { catalogPage++; renderCatalog(); catalog.scrollIntoView(); };
+
+function renderCatalog() {
+  for (const button of categoryButtons) button.setAttribute("aria-pressed", String(button.dataset.category === category.value));
+  const query = productSearch.value.trim().toLowerCase();
+  const results = products.filter(product => (category.value === "전체" || product.category === category.value) &&
+    `${product.name} ${product.desc} ${product.category}`.toLowerCase().includes(query));
+  const pageCount = Math.max(1, Math.ceil(results.length / productsPerPage));
+  catalogPage = Math.min(Math.max(1, catalogPage), pageCount);
+  const start = (catalogPage - 1) * productsPerPage;
+  document.querySelector("#productCount").textContent = `상품 ${results.length.toLocaleString("ko-KR")}개`;
+  document.querySelector("#pageLabel").textContent = `${catalogPage} / ${pageCount}`;
+  catalogPages.hidden = pageCount === 1;
+  previousProducts.disabled = catalogPage === 1;
+  nextProducts.disabled = catalogPage === pageCount;
+  catalog.innerHTML = results.slice(start, start + productsPerPage)
+    .map(product => `<article class="card"><img src="${imageUrl(product.image)}" alt="${product.name}"><div><small>${product.category}</small><h3>${product.name}</h3><div class="muted">${product.desc}</div><div class="price">${money(product.price)}</div><small>배송비 ${money(product.delivery)}${product.stock === 0 ? (product.stockUnverified ? " · 재고 확인 필요" : " · 품절") : ""}</small><button data-product="${product.id}">상품 상세</button></div></article>`).join("") || "<p>조건에 맞는 상품이 없습니다.</p>";
+}
+
+function show(content) {
+  panel.innerHTML = content;
+  status.textContent = "";
+  if (!dialog.open) dialog.showModal();
+}
+
+function updateCart() {
+  const count = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
+  cartButton.textContent = "장바구니 (" + count + ")";
+}
+
+function showProduct(product) {
+  const content = globalThis.productDetails?.[product.id] || (product.detail ? [cdn + product.detail] : []);
+  const escaped = value => value.replace(/[&<>"']/g, character => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[character]);
+  const blocks = content.map((part,index) => part.startsWith(cdn)
+    ? `<img class="extra" src="${escaped(part)}" alt="상품 상세 이미지 ${index + 1}" loading="lazy">`
+    : `<p>${escaped(part)}</p>`).join("");
+  const detailImage = blocks ? `<section class="description-images" aria-labelledby="descriptionTitle"><h3 id="descriptionTitle">상세 설명</h3>${blocks}</section>` : "";
+  show(`<h2 id="dialogTitle">${product.name}</h2><div class="detail"><img src="${imageUrl(product.image)}" alt="${product.name}"><div><p>${product.desc || product.category}</p><strong class="price">${money(product.price)}</strong><p class="muted">${product.delivery === 0 ? "무료배송" : "배송비 " + money(product.delivery)}</p><form id="add"><label>수량 <input name="quantity" type="number" min="1" max="999" value="1" required></label><div class="actions"><button class="primary">장바구니 담기</button><button type="button" id="quote">대량 견적</button></div></form></div></div>${detailImage}`);
+  if (product.specs) {
+    const rows = product.specs.map(([label, value]) => `<tr><th scope="row" style="text-align:left;padding-right:1.2rem">${label}</th><td>${value}</td></tr>`).join("");
+    panel.insertAdjacentHTML("beforeend", `<h3>상품 정보</h3><table>${rows}</table>`);
+  }
+  panel.querySelector("#add").onsubmit = event => {
+    event.preventDefault();
+    const quantity = Number(new FormData(event.currentTarget).get("quantity"));
+    cart.set(product.id, (cart.get(product.id) || 0) + quantity);
+    updateCart();
+    status.textContent = product.name + " " + quantity + "개를 담았습니다.";
+  };
+  panel.querySelector("#quote").onclick = () => showQuote(product);
+}
+
+function showQuote(product) {
+  show(`<h2 id="dialogTitle">대량 견적 시안</h2><p>${product.name}</p><form id="quoteForm"><label>수량 <input type="number" min="1" required></label><label>희망 납기 <input type="date"></label><label>요청 사항 <textarea rows="3" placeholder="규격이나 인쇄 문구 등"></textarea></label><button class="primary">견적 접수 체험</button></form>`);
+  panel.querySelector("#quoteForm").onsubmit = event => {
+    event.preventDefault();
+    status.textContent = "견적 접수 화면을 확인했습니다. 입력 내용은 전송되지 않습니다.";
+  };
+}
+
+function showCart() {
+  const items = products.filter(product => cart.has(product.id));
+  const total = items.reduce((sum, product) => sum + product.price * cart.get(product.id), 0);
+  const lines = items.map(product => `<div class="line"><span>${product.name} × ${cart.get(product.id)}</span><button data-remove="${product.id}">삭제</button></div>`).join("");
+  show(`<h2 id="dialogTitle">장바구니</h2>${lines || "<p>장바구니가 비어 있습니다.</p>"}${items.length ? `<p><strong>상품 합계 ${money(total)}</strong> <small>배송비 별도</small></p>` : ""}`);
+}
+
+function resetCatalog() {
+  catalogPage = 1;
+  renderCatalog();
+}
+category.onchange = resetCatalog;
+productSearch.oninput = resetCatalog;
+document.querySelector("#productSearchForm").onsubmit = event => {
+  event.preventDefault();
+  category.value = "전체";
+  resetCatalog();
+  location.hash = "catalog";
+};
+for (const button of categoryButtons) {
+  button.onclick = () => {
+    category.value = button.dataset.category;
+    productSearch.value = "";
+    resetCatalog();
+    location.hash = "catalog";
+    document.querySelector("#catalog").scrollIntoView();
+  };
+}
+const productMenu = document.querySelector("#productMenu");
+for (const product of products) {
+  const button = document.createElement("button");
+  button.textContent = product.name;
+  button.onclick = () => showProduct(product);
+  productMenu.append(button);
+}
+catalog.onclick = event => {
+  const button = event.target.closest("[data-product]");
+  if (button) showProduct(products.find(product => product.id === button.dataset.product));
+};
+cartButton.onclick = showCart;
+panel.onclick = event => {
+  const button = event.target.closest("[data-remove]");
+  if (!button) return;
+  cart.delete(button.dataset.remove);
+  updateCart();
+  showCart();
+};
+renderCatalog();
+
+const intro = document.querySelector("#intro");
+const introVideo = document.querySelector("#introVideo");
+const shop = document.querySelector("#shop");
+const skipIntro = document.querySelector("#skipIntro");
+const playIntro = document.querySelector("#playIntro");
+const replayIntro = document.querySelector("#replayIntro");
+let introActive = false;
+let startTimer;
+let closeTimer;
+let sourceIndex = 0;
+const introSources = ["safety-intro.mp4", "https://assets.mixkit.co/videos/1440/1440-720.mp4"];
+
+function finishIntro() {
+  if (!introActive) return;
+  introActive = false;
+  clearTimeout(startTimer);
+  introVideo.pause();
+  intro.classList.add("fade");
+  shop.inert = false;
+  closeTimer = setTimeout(() => { intro.hidden = true; }, 350);
+}
+
+function playVideo() {
+  clearTimeout(startTimer);
+  startTimer = setTimeout(() => { if (introActive) playIntro.hidden = false; }, 1600);
+  introVideo.muted = true;
+  introVideo.play().catch(() => {
+    if (introActive) playIntro.hidden = false;
+  });
+}
+
+function openIntro() {
+  clearTimeout(closeTimer);
+  introActive = true;
+  intro.classList.remove("fade");
+  intro.hidden = false;
+  shop.inert = true;
+  playIntro.hidden = true;
+  sourceIndex = 0;
+  introVideo.src = introSources[sourceIndex];
+  playVideo();
+}
+
+introVideo.addEventListener("playing", () => {
+  clearTimeout(startTimer);
+  playIntro.hidden = true;
+});
+introVideo.addEventListener("timeupdate", () => {
+  if (introVideo.currentTime >= 5) finishIntro();
+});
+introVideo.addEventListener("ended", finishIntro);
+introVideo.addEventListener("error", () => {
+  if (!introActive || sourceIndex + 1 >= introSources.length) return;
+  introVideo.src = introSources[++sourceIndex];
+  playVideo();
+});
+skipIntro.onclick = () => {
+  finishIntro();
+  categoryButtons[0].focus();
+};
+playIntro.onclick = playVideo;
+replayIntro.onclick = openIntro;
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash) {
+  openIntro();
+}
+</script>
+<script src="shop.js"></script>
+</html>
