@@ -101,11 +101,10 @@
   }
 
   .masthead header {
-    min-height: 68px;
-    padding: 0.7rem 0;
+    min-height: 84px;
+    padding: 0.8rem 0;
     display: grid;
-    grid-template-columns: auto minmax(180px, 420px) auto;
-    justify-content: space-between;
+    grid-template-columns: 1fr minmax(160px, 260px) auto;
     align-items: center;
     gap: 1rem;
   }
@@ -113,24 +112,27 @@
   .masthead .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.75rem;
     color: var(--ink);
     text-decoration: none;
-    font-size: 1.2rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 1;
     white-space: nowrap;
   }
 
   .masthead .brand b {
     display: grid;
     place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 9px;
+    width: 2.7rem;
+    height: 2.7rem;
+    border-radius: 12px;
     background: var(--blue-soft);
     color: var(--navy);
-    font-size: 0.95rem;
+    font-size: 1.3rem;
+    letter-spacing: 0;
+    box-shadow: inset 0 -4px 0 rgba(23, 24, 28, 0.15);
     font-weight: 900;
   }
 
@@ -286,8 +288,8 @@
     border-radius: 24px;
     color: var(--ink);
     background:
-      radial-gradient(circle at 1px 1px, rgba(23, 24, 28, 0.09) 1px, transparent 0) 0 0 / 22px 22px,
-      #ffffff;
+      radial-gradient(circle at 78% 50%, rgba(255, 196, 0, 0.32), transparent 42%),
+      linear-gradient(115deg, #ffffff 0%, #ffffff 40%, #fff6d4 100%);
     border: 1px solid var(--line);
     box-shadow: var(--shadow);
   }
@@ -983,6 +985,9 @@
     .hero {
       grid-template-columns: 1fr;
       min-height: 0;
+      background:
+        radial-gradient(circle at 50% 82%, rgba(255, 196, 0, 0.32), transparent 45%),
+        linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #fff6d4 100%);
     }
 
     .hero-art {
