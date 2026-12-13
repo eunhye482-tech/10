@@ -1551,9 +1551,7 @@ skipIntro.onclick = () => {
 playIntro.onclick = playVideo;
 replayIntro.onclick = openIntro;
 
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash) {
-  openIntro();
-}
+openIntro();
 </script>
 <script src="shop.js"></script>
 </body>
