@@ -317,6 +317,47 @@
     word-break: keep-all;
   }
 
+  .brand-text {
+    display: grid;
+    gap: 0.28rem;
+  }
+
+  .brand-text strong {
+    font-weight: 900;
+  }
+
+  .brand-text em {
+    font-style: normal;
+    background: linear-gradient(transparent 58%, var(--signal) 58% 92%, transparent 92%);
+    padding: 0 0.04em;
+  }
+
+  .brand-text small {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.32em;
+    color: var(--muted);
+  }
+
+  .hero h1 mark {
+    position: relative;
+    color: inherit;
+    background: linear-gradient(var(--signal), var(--signal)) 0 88% / 0% 0.38em no-repeat;
+    padding: 0 0.06em;
+    animation: marker 0.7s cubic-bezier(0.6, 0, 0.3, 1) 0.4s forwards;
+  }
+
+  @keyframes marker {
+    to { background-size: 100% 0.38em; }
+  }
+
+  .hero h1 i {
+    font-style: normal;
+    color: var(--signal);
+    -webkit-text-stroke: 2px var(--ink);
+    paint-order: stroke fill;
+  }
+
   .hero p {
     color: var(--muted);
     margin: 0 0 1.8rem;
@@ -979,6 +1020,11 @@
     .hero .hero-copy > span::before {
       animation: none;
     }
+
+    .hero h1 mark {
+      animation: none;
+      background-size: 100% 0.38em;
+    }
   }
 
   @media (max-width: 860px) {
@@ -1082,7 +1128,7 @@
   <div class="masthead">
     <div class="masthead-inner">
       <header>
-        <a class="brand" href="#shop"><b aria-hidden="true">H</b>현장상점</a>
+        <a class="brand" href="#shop"><b aria-hidden="true">H</b><span class="brand-text"><strong>현장<em>상점</em></strong><small aria-hidden="true">SAFETY SUPPLY</small></span></a>
         <form class="shop-search" id="productSearchForm" role="search">
           <input id="productSearch" type="search" aria-label="상품 검색" placeholder="상품명 또는 규격">
           <button type="submit">검색</button>
@@ -1116,7 +1162,7 @@
       <section class="hero">
         <div class="hero-copy">
           <span>산업안전용품</span>
-          <h1>현장의 안전을<br>준비하는 곳</h1>
+          <h1>현장의 <mark>안전</mark>을<br>준비하는 곳<i aria-hidden="true">.</i></h1>
           <p>개인 보호구부터 도로·용접 안전용품까지.</p>
           <a class="cta" href="#catalog">전체 제품 보기</a>
         </div>
