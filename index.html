@@ -510,7 +510,7 @@
 
   .toolbar {
     display: flex;
-    align-items: end;
+    align-items: baseline;
     justify-content: space-between;
     gap: 0.7rem;
     flex-wrap: wrap;
@@ -540,10 +540,100 @@
     color: var(--ink);
   }
 
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .catalog-body {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 1.6rem;
+    align-items: start;
+  }
+
+  .category-panel {
+    position: sticky;
+    top: 9.5rem;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .category-panel h3 {
+    margin: 0;
+    padding: 0.85rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    background: var(--ink);
+    border-bottom: 6px solid transparent;
+    border-image: repeating-linear-gradient(-45deg, var(--signal) 0 10px, var(--ink) 10px 20px) 6;
+  }
+
+  .category-list {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.6rem;
+  }
+
+  .category-list button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    font-size: 1.05rem;
+    font-weight: 750;
+    color: var(--ink);
+    background: transparent;
+  }
+
+  .category-list button:hover {
+    background: var(--blue-tint);
+  }
+
+  .category-list button small {
+    min-width: 2rem;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    background: #f1efe9;
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+  }
+
+  .category-list button[aria-pressed="true"] {
+    background: var(--signal);
+    color: var(--ink);
+    box-shadow: inset 4px 0 0 var(--ink);
+  }
+
+  .category-list button[aria-pressed="true"] small {
+    background: var(--ink);
+    color: var(--signal);
+  }
+
+  .catalog-main .grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  }
+
   #productCount {
     color: var(--muted);
     font-size: 0.9rem;
-    margin: 0.4rem 0 1.1rem;
+    margin: 0 0 1.1rem;
   }
 
   .grid {
@@ -1069,7 +1159,43 @@
       scroll-margin-top: 10.5rem;
     }
 
-    .grid {
+    .catalog-body {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .category-panel {
+      position: static;
+    }
+
+    .category-panel h3 {
+      padding: 0.6rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    .category-list {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.4rem;
+      padding: 0.6rem;
+      scrollbar-width: none;
+    }
+
+    .category-list button {
+      width: auto;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.95rem;
+      background: #f6f5f1;
+    }
+
+    .category-list button[aria-pressed="true"] {
+      box-shadow: inset 0 -3px 0 var(--ink);
+    }
+
+    .grid,
+    .catalog-main .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.7rem;
     }
@@ -1199,7 +1325,26 @@
       <section class="catalog" id="catalog">
         <div class="toolbar">
           <h2>상품 목록</h2>
-          <label>카테고리
+          <p id="productCount" aria-live="polite"></p>
+        </div>
+        <div class="catalog-body">
+          <aside class="category-panel" aria-labelledby="categoryTitle">
+            <h3 id="categoryTitle">카테고리</h3>
+            <div class="category-list">
+              <button type="button" data-category="전체" aria-pressed="true"><span>전체상품</span><small data-count="전체"></small></button>
+              <button type="button" data-category="개인보호구" aria-pressed="false"><span>개인보호구</span><small data-count="개인보호구"></small></button>
+              <button type="button" data-category="도로안전" aria-pressed="false"><span>도로안전</span><small data-count="도로안전"></small></button>
+              <button type="button" data-category="용접안전" aria-pressed="false"><span>용접안전</span><small data-count="용접안전"></small></button>
+              <button type="button" data-category="사무용품" aria-pressed="false"><span>사무용품</span><small data-count="사무용품"></small></button>
+              <button type="button" data-category="로프·타포린" aria-pressed="false"><span>로프·타포린</span><small data-count="로프·타포린"></small></button>
+              <button type="button" data-category="수상안전" aria-pressed="false"><span>수상안전</span><small data-count="수상안전"></small></button>
+              <button type="button" data-category="안전화" aria-pressed="false"><span>안전화</span><small data-count="안전화"></small></button>
+              <button type="button" data-category="보관·정리" aria-pressed="false"><span>보관·정리</span><small data-count="보관·정리"></small></button>
+              <button type="button" data-category="소방·구급" aria-pressed="false"><span>소방·구급</span><small data-count="소방·구급"></small></button>
+              <button type="button" data-category="계절용품" aria-pressed="false"><span>계절용품</span><small data-count="계절용품"></small></button>
+              <button type="button" data-category="공사안전" aria-pressed="false"><span>공사안전</span><small data-count="공사안전"></small></button>
+            </div>
+            <label class="visually-hidden">카테고리
             <select id="category">
               <option>전체</option>
               <option>개인보호구</option>
@@ -1214,15 +1359,17 @@
               <option>계절용품</option>
               <option>공사안전</option>
             </select>
-          </label>
-        </div>
-        <p id="productCount" aria-live="polite"></p>
-        <div class="grid" id="products"></div>
+            </label>
+          </aside>
+          <div class="catalog-main">
+            <div class="grid" id="products"></div>
         <nav id="catalogPages" class="actions" aria-label="상품 목록 페이지" hidden>
           <button type="button" id="previousProducts">이전</button>
           <span id="pageLabel"></span>
           <button type="button" id="nextProducts">다음</button>
         </nav>
+          </div>
+        </div>
       </section>
     </div>
 
@@ -1411,6 +1558,10 @@ function syncCategoryButtons() {
   for (const button of categoryButtons) {
     const isSelected = location.hash !== "#store-content" && button.dataset.category === category.value;
     button.setAttribute("aria-pressed", String(isSelected));
+  }
+  for (const badge of document.querySelectorAll("[data-count]")) {
+    const name = badge.dataset.count;
+    badge.textContent = products.filter(product => name === "전체" || product.category === name).length;
   }
 }
 
