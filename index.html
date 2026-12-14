@@ -397,68 +397,73 @@
     overflow: visible;
   }
 
-  .hero-art .draw {
+  .hero-art .track {
     fill: none;
-    stroke: var(--ink);
-    stroke-width: 2.4;
+    stroke: #dcd8ce;
+    stroke-width: 5;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-dasharray: var(--len, 900);
-    stroke-dashoffset: var(--len, 900);
-    animation: draw 2.2s cubic-bezier(0.6, 0, 0.3, 1) forwards;
   }
 
-  .hero-art .draw.thin {
-    stroke-width: 1.4;
-    opacity: 0.45;
-  }
-
-  .hero-art .wire {
+  .hero-art .trail {
     fill: none;
     stroke: var(--signal);
-    stroke-width: 3;
+    stroke-width: 5;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-dasharray: 10 8;
-    animation: flow 0.9s linear infinite;
-  }
-
-  @keyframes flow {
-    to { stroke-dashoffset: -18; }
+    stroke-dasharray: 630;
+    stroke-dashoffset: 630;
   }
 
   .hero-art .node {
     fill: #ffffff;
     stroke: var(--ink);
+    stroke-width: 2.4;
+  }
+
+  .hero-art .ring {
+    fill: none;
+    stroke: var(--signal);
     stroke-width: 2;
+    opacity: 0;
+  }
+
+  .hero-art .icon,
+  .hero-art .rays {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hero-art .rays {
+    stroke: #f5a300;
+    stroke-width: 3;
+    opacity: 0;
   }
 
   .hero-art .pulse {
     fill: var(--signal);
     stroke: var(--ink);
-    stroke-width: 1.5;
+    stroke-width: 2;
+    filter: drop-shadow(0 0 6px rgba(255, 196, 0, 0.9));
   }
 
   .hero-art .label {
     fill: var(--muted);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    opacity: 0;
-    animation: fadeIn 0.6s ease 2s forwards;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
   }
 
-  .hero-art .d2 { animation-delay: 0.35s; }
-  .hero-art .d3 { animation-delay: 0.7s; }
-  .hero-art .d4 { animation-delay: 1.05s; }
-
-  @keyframes draw {
-    to { stroke-dashoffset: 0; }
+  .hero-art .safe {
+    fill: var(--ink);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.2em;
   }
 
-  @keyframes fadeIn {
-    to { opacity: 1; }
-  }
 
   .cta,
   .primary {
@@ -1087,19 +1092,11 @@
       animation: none;
     }
 
-    .hero-art .draw,
-    .hero-art .label {
-      animation: none;
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
-
     .hero-art .pulse,
     .card:hover::after {
       display: none;
     }
 
-    .hero-art .wire,
     .hero .hero-copy > span::before {
       animation: none;
     }
@@ -1228,7 +1225,7 @@
     }
 
     .hero-art {
-      max-width: 260px;
+      max-width: 330px;
     }
 
     .content-page .grid {
@@ -1297,26 +1294,41 @@
           <a class="cta" href="#catalog">전체 제품 보기</a>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 440 320" focusable="false">
-            <path class="wire" d="M20 290 H120 V230 M120 290 H260 V252 M260 290 H352 V242 M352 290 H420"/>
-            <!-- 안전모 -->
-            <path class="draw" style="--len:520" d="M45 200 Q45 120 120 112 Q195 120 195 200 Z M30 200 H210 Q214 214 200 216 H40 Q26 214 30 200 Z"/>
-            <path class="draw thin d2" style="--len:200" d="M120 112 V200 M85 124 Q78 160 80 200 M155 124 Q162 160 160 200"/>
-            <!-- 장갑 -->
-            <g transform="translate(24 0)"><path class="draw d2" style="--len:620" d="M196 250 V170 Q196 160 206 160 Q216 160 216 170 V200 V150 Q216 140 226 140 Q236 140 236 150 V200 V146 Q236 136 246 136 Q256 136 256 146 V200 V156 Q256 146 266 146 Q276 146 276 156 V222 Q276 248 250 250 Z"/>
-            <path class="draw thin d3" style="--len:120" d="M196 232 H276 M196 242 H276"/></g>
-            <!-- 라바콘 -->
-            <g transform="translate(22 0)"><path class="draw d3" style="--len:460" d="M330 120 L300 228 H360 Z M290 228 H370 V240 H290 Z"/>
-            <path class="draw thin d4" style="--len:160" d="M321 152 H339 M312 186 H348"/></g>
-            <!-- 치수선 -->
-            <path class="draw thin d4" style="--len:200" d="M30 60 H210 M30 54 V66 M210 54 V66"/>
-            <text class="label" x="94" y="50">HELMET · KCs</text>
-            <text class="label" x="316" y="100">CONE 750</text>
-            <circle class="node" cx="120" cy="230" r="5"/>
-            <circle class="node" cx="260" cy="252" r="5"/>
-            <circle class="node" cx="352" cy="242" r="5"/>
-            <circle class="pulse" r="5">
-              <animateMotion dur="3.2s" repeatCount="indefinite" path="M20 290 H420"/>
+          <svg viewBox="0 0 460 300" focusable="false">
+            <path class="track" d="M40 230 H150 V90 H310 V230 H390"/>
+            <path class="trail" d="M40 230 H150 V90 H310 V230 H390" pathLength="630">
+              <animate attributeName="stroke-dashoffset" dur="6s" repeatCount="indefinite" values="630;0;0" keyTimes="0;0.65;1"/>
+              <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.9;0.96;1"/>
+            </path>
+            <path class="icon" d="M24 214 V246 M34 221 V239"/>
+            <text class="label" x="29" y="268" text-anchor="middle">ON</text>
+            <g transform="translate(150 160)">
+              <circle class="ring" r="34"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.186;0.216;0.93;1"/></circle>
+              <circle class="node" r="26"><animate attributeName="fill" dur="6s" repeatCount="indefinite" values="#ffffff;#ffffff;#ffc400;#ffc400;#ffffff" keyTimes="0;0.186;0.206;0.93;1"/></circle>
+              <path class="icon" d="M-13 5 Q-13 -10 0 -11 Q13 -10 13 5 Z M-16 5 H16 Q16 9 13 9 H-13 Q-16 9 -16 5 Z M0 -11 V5"/>
+              <text class="label" y="54" text-anchor="middle">보호구</text>
+            </g>
+            <g transform="translate(230 90)">
+              <circle class="ring" r="34"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.34;0.370;0.93;1"/></circle>
+              <circle class="node" r="26"><animate attributeName="fill" dur="6s" repeatCount="indefinite" values="#ffffff;#ffffff;#ffc400;#ffc400;#ffffff" keyTimes="0;0.34;0.360;0.93;1"/></circle>
+              <path class="icon" d="M-8 12 V-8 Q-8 -11 -5.5 -11 Q-3 -11 -3 -8 V-1 V-11 Q-3 -14 -0.5 -14 Q2 -14 2 -11 V-1 V-9 Q2 -12 4.5 -12 Q7 -12 7 -9 V2 L10 -2 Q12 -4 13.5 -2 L8 8 Q6 12 2 12 Z"/>
+              <text class="label" y="-40" text-anchor="middle">점검</text>
+            </g>
+            <g transform="translate(310 160)">
+              <circle class="ring" r="34"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.464;0.494;0.93;1"/></circle>
+              <circle class="node" r="26"><animate attributeName="fill" dur="6s" repeatCount="indefinite" values="#ffffff;#ffffff;#ffc400;#ffc400;#ffffff" keyTimes="0;0.464;0.484;0.93;1"/></circle>
+              <path class="icon" d="M0 -13 L-8 8 H8 Z M-12 8 H12 V12 H-12 Z M-5 -1 H5"/>
+              <text class="label" y="54" text-anchor="middle">현장</text>
+            </g>
+            <g>
+              <path class="rays" d="M440.0 230.0 L450.0 230.0 M431.8 210.2 L438.9 203.1 M412.0 202.0 L412.0 192.0 M392.2 210.2 L385.1 203.1 M431.8 249.8 L438.9 256.9 M412.0 258.0 L412.0 268.0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.65;0.680;0.93;1"/></path>
+              <circle class="node lamp" cx="412" cy="230" r="20"><animate attributeName="fill" dur="6s" repeatCount="indefinite" values="#ffffff;#ffffff;#ffc400;#ffc400;#ffffff" keyTimes="0;0.65;0.670;0.93;1"/></circle>
+              <path class="icon" d="M404 230 L410 236 L421 224" />
+              <text class="safe" x="412" y="284" text-anchor="middle">SAFE<animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.65;0.680;0.93;1"/></text>
+            </g>
+            <circle class="pulse" r="7">
+              <animateMotion dur="6s" repeatCount="indefinite" path="M40 230 H150 V90 H310 V230 H390" keyPoints="0;1;1" keyTimes="0;0.65;1" calcMode="linear"/>
+              <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.64;0.66;1"/>
             </circle>
           </svg>
         </div>
