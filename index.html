@@ -1249,6 +1249,16 @@
     font-weight: 400;
     letter-spacing: 0;
   }
+  /* 상호명과 대표 문구는 궁서체 (궁서가 없는 기기는 송명체로 표시) */
+  .brand .brand-text, .brand .brand-text *, .hero h1, .hero h1 * {
+    font-family: "Gungsuh", "궁서", "GungSeo", "궁서체", "Song Myung", serif;
+  }
+  /* 상품이 있는 부분(상품 목록, 카테고리, 상품 상세 창)은 맑은 고딕 */
+  #catalog, #catalog *, #dialog, #dialog * {
+    font-family: "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, "Pretendard", sans-serif;
+  }
+  #catalog :is(h2, h3), #dialog :is(h2, h3) { font-weight: 700; }
+  #catalog .price, #dialog .price { font-weight: 850; }
 </style>
 </head>
 <body>
