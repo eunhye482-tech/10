@@ -1271,10 +1271,19 @@
   }
   dialog > form[method="dialog"] .close {
     float: none;
-    background: #fff;
-    box-shadow: 0 4px 14px rgba(23, 24, 28, 0.22);
-    padding: 0.5rem 1.1rem;
-    font-size: 0.95rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 0;
+    background: #17181c;
+    color: #fff;
+    font-size: 1.7rem;
+    line-height: 1;
+    box-shadow: 0 4px 14px rgba(23, 24, 28, 0.3);
+    transform: translate(0.9rem, -0.9rem);
   }
 </style>
 </head>
@@ -1443,7 +1452,7 @@
   </footer>
 
   <dialog id="dialog" aria-labelledby="dialogTitle">
-    <form method="dialog"><button class="close" aria-label="닫기">닫기</button></form>
+    <form method="dialog"><button class="close" aria-label="닫기" title="닫기">&times;</button></form>
     <div id="panel"></div>
     <p id="status" role="status"></p>
   </dialog>
@@ -1461,7 +1470,7 @@ let products = [
   {"id":"13751235230","name":"안전관리자·신호수 식별 완장","category":"공사안전","desc":"","price":2500,"delivery":4000,"image":"20260928_25/1790579778941tA6SG_JPEG/124712612046955648_912598732.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
   {"id":"13936386185","name":"사랑해핫팩 140g 10개입","category":"계절용품","desc":"","price":10000,"delivery":3000,"image":"20261209_93/1796790474574bNei6_JPEG/110726155500308546_950549761.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
   {"id":"13780249680","name":"에버그린 크린탑 C650V 방진마스크 120개입","category":"개인보호구","desc":"","price":182900,"delivery":0,"image":"20260929_24/1790661742388rGIpg_JPEG/41022015394852189_1846585200.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
-  {"id":"13737083316","name":"NK 용접방화포 3.5T × 1m × 20m","category":"용접안전","desc":"","price":407000,"delivery":0,"image":"20261102_299/1793550993454GY6F9_JPEG/127683806722509386_2125301734.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13737083316","name":"용접방화포 3.5T × 1m × 20m","category":"용접안전","desc":"","price":407000,"delivery":0,"image":"20261102_299/1793550993454GY6F9_JPEG/127683806722509386_2125301734.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
   {"id":"13666750370","name":"화재감시자 가방 백팩","category":"소방·구급","desc":"","price":8900,"delivery":3000,"image":"20260716_14/1784167416562Gsdp6_JPEG/118300249981272765_167667699.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
   {"id":"13743855081","name":"철제 철망 분리수거함 1구","category":"보관·정리","desc":"","price":34000,"delivery":10000,"image":"20260930_239/1790726176288JuB1r_JPEG/141670045206599781_1495161761.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
   {"id":"13645617382","name":"접이식 4단 용접 불티방지커버","category":"용접안전","desc":"","price":260000,"delivery":10000,"image":"20260707_161/1783385561752yGzgP_PNG/117518396843009799_778773405.png?type=f500_500_webp","stock":0,"stockUnverified":true},
@@ -1493,9 +1502,9 @@ let products = [
   {"id":"13898540460","name":"고체연료 받침대 미니 화로대","price":29700,"delivery":7000,"image":"20261126_79/179568066154592EvC_JPEG/129813629675267903_1732486809.jpg?type=f500_500_webp","category":"공사안전","desc":"","stock":0,"stockUnverified":true},
   {"id":"13866490191","name":"접이식 안전 바리케이드 노란색 중형","price":30000,"delivery":7000,"image":"20261111_230/1794364754290rroQW_JPEG/128497725622756428_1694702656.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
   {"id":"13864340803","name":"접이식 안전 바리케이드 적색 대형","price":52000,"delivery":7000,"image":"20261110_118/1794283127885ffq1E_JPEG/33618399719206818_50085504.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
-  {"id":"13862178813","name":"NK 미니 자석 경광봉 29cm 4모드","price":5600,"delivery":4000,"image":"20261109_202/17941970028863sO2Y_JPEG/23237573683346967_1862015770.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
-  {"id":"13862168238","name":"NK 롱슬림 고속도로형 신호봉 86.5cm","price":5400,"delivery":4000,"image":"20261109_293/1794196590862smfQI_JPEG/14868437523636802_428522129.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
-  {"id":"13862054843","name":"NK 표준형 점멸 신호봉 53cm","price":2900,"delivery":4000,"image":"20261109_99/1794196389396asG6e_JPEG/74773944072449401_1021934381.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13862178813","name":"미니 자석 경광봉 29cm 4모드","price":5600,"delivery":4000,"image":"20261109_202/17941970028863sO2Y_JPEG/23237573683346967_1862015770.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13862168238","name":"롱슬림 고속도로형 신호봉 86.5cm","price":5400,"delivery":4000,"image":"20261109_293/1794196590862smfQI_JPEG/14868437523636802_428522129.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
+  {"id":"13862054843","name":"표준형 점멸 신호봉 53cm","price":2900,"delivery":4000,"image":"20261109_99/1794196389396asG6e_JPEG/74773944072449401_1021934381.jpg?type=f500_500_webp","category":"도로안전","desc":"","stock":0,"stockUnverified":true},
   {"id":"13848405476","name":"워킷 WK-166N 다이얼 안전화","price":93500,"delivery":4000,"image":"20261103_54/17936829576934ST3P_JPEG/127815806359390515_664534224.jpg?type=f500_500_webp","category":"안전화","desc":"","stock":0,"stockUnverified":true},
   {"id":"13847685609","name":"사랑해핫팩 하트 선물 세트 140g 20개입","price":15300,"delivery":3500,"image":"20261103_142/1793662113912wdFoB_JPEG/10067345566598192_897354738.jpg?type=f500_500_webp","category":"계절용품","desc":"","stock":0,"stockUnverified":true},
   {"id":"13844391157","name":"폴리가드 8338 특급 방진마스크 10개입","price":27000,"delivery":4000,"image":"20261102_32/1793586258688HYOdM_JPEG/8296157492085141_1142910426.jpg?type=f500_500_webp","category":"개인보호구","desc":"","stock":0,"stockUnverified":true},
@@ -1555,7 +1564,7 @@ let products = [
   {"id":"13732751923","name":"국산 산업현장용 소화기 20kg","category":"소방·구급","desc":"","price":143000,"delivery":10000,"image":"20260824_110/178755574364686y6D_JPEG/54968006754207329_355367058.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
   {"id":"13732743793","name":"국산 분말소화기 4.5kg","category":"소방·구급","desc":"","price":30000,"delivery":4000,"image":"20260824_28/1787555244603NMdPX_JPEG/73116109447018088_1801485984.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
   {"id":"13732739076","name":"국산 분말소화기 3.3kg","category":"소방·구급","desc":"","price":18700,"delivery":4000,"image":"20260824_288/1787557560108dsmYA_JPEG/101493241014214936_766620403.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
-  {"id":"13706545994","name":"NK 3.3kg 소화기 받침대","category":"소방·구급","desc":"","price":1900,"delivery":3000,"image":"20260807_237/1786092712423k19sF_JPEG/88036726215218724_546900495.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
+  {"id":"13706545994","name":"3.3kg 소화기 받침대","category":"소방·구급","desc":"","price":1900,"delivery":3000,"image":"20260807_237/1786092712423k19sF_JPEG/88036726215218724_546900495.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
   {"id":"13705590029","name":"L자형 스틸 소화기 걸이 피스 포함","category":"소방·구급","desc":"","price":300,"delivery":3000,"image":"20260807_266/17860690137243FEFz_JPEG/16415752404521290_854222814.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
   {"id":"13702612739","name":"제한하중·최대적재하중 오각타포린 노랑 최소 10장","category":"로프·타포린","desc":"","price":4000,"delivery":3000,"image":"20260806_127/1785985977126wpLAJ_JPEG/70358394243910576_730621665.jpg?type=f500_500_webp","stock":0,"stockUnverified":true},
   {"id":"13689186185","name":"형광 노란색 주차금지 플라스틱 체인 8mm × 50m","category":"도로안전","desc":"","price":22000,"delivery":5000,"image":"20260731_66/17854643307576hPRD_PNG/34616686890328392_1486440797.png?type=f500_500_webp","stock":0,"stockUnverified":true},
