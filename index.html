@@ -1259,6 +1259,23 @@
   }
   #catalog :is(h2, h3), #dialog :is(h2, h3) { font-weight: 700; }
   #catalog .price, #dialog .price { font-weight: 850; }
+  /* 상품 상세 창: 스크롤해도 닫기 버튼이 항상 위에 보이도록 고정 */
+  dialog > form[method="dialog"] {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    height: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+  }
+  dialog > form[method="dialog"] .close {
+    float: none;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(23, 24, 28, 0.22);
+    padding: 0.5rem 1.1rem;
+    font-size: 0.95rem;
+  }
 </style>
 </head>
 <body>
@@ -1619,8 +1636,26 @@ function renderCatalog() {
 function show(content) {
   panel.innerHTML = content;
   status.textContent = "";
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) {
+    dialog.showModal();
+    history.pushState({ dialogOpen: true }, "");
+  }
 }
+
+// 창 바깥(어두운 배경)을 누르면 닫기
+dialog.addEventListener("click", event => {
+  if (event.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+  if (!inside) dialog.close();
+});
+// 휴대폰 뒤로가기로 닫기
+window.addEventListener("popstate", () => {
+  if (dialog.open) dialog.close();
+});
+dialog.addEventListener("close", () => {
+  if (history.state && history.state.dialogOpen) history.back();
+});
 
 function updateCart() {
   const count = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
