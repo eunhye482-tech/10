@@ -1277,6 +1277,7 @@
     font-size: 0.95rem;
   }
 </style>
+<link rel="stylesheet" href="promo.css">
 </head>
 <body>
 <div class="intro" id="intro" hidden>
@@ -1291,6 +1292,12 @@
 </div>
 
 <div id="shop">
+  <div class="member-bar">
+    <div class="member-bar-inner">
+      <button type="button" class="signup-ribbon" data-member="signup">🎁 신규 가입 즉시 10,000원 쿠폰</button>
+      <ul class="member-links" id="memberLinks"></ul>
+    </div>
+  </div>
   <div class="masthead">
     <div class="masthead-inner">
       <header>
@@ -1303,6 +1310,14 @@
       </header>
 
       <nav class="product-nav" aria-label="쇼핑 메뉴" id="productNav">
+        <div class="deal-nav" aria-label="특가 기획전">
+          <a href="#deal-xmas" data-tone="xmas">12월특가<sup>50%</sup></a>
+          <a href="#deal-clear" data-tone="clear">땡처리</a>
+          <a href="#deal-cost" data-tone="cost">원가처분</a>
+        </div>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
         <div class="nav-group" aria-label="주요 카테고리">
           <button type="button" data-category="전체" aria-pressed="true">전체상품</button>
           <button type="button" data-category="개인보호구" aria-pressed="false">개인보호구</button>
@@ -1372,6 +1387,8 @@
           </svg>
         </div>
       </section>
+
+      <div id="promoArea"></div>
 
       <section class="catalog" id="catalog">
         <div class="toolbar">
@@ -1824,5 +1841,6 @@ replayIntro.onclick = openIntro;
 openIntro();
 </script>
 <script src="shop.js"></script>
+<script src="promo.js"></script>
 </body>
 </html>
