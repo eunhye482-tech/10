@@ -34,6 +34,45 @@
   const reviews = () => store.get("hs-reviews", []);
   const qnas = () => store.get("hs-qna", []);
 
+  // ===================== 재고 =====================
+  // 입고 등록한 상품만 재고를 관리합니다 (등록 전 상품은 '미관리'로 제한 없이 판매).
+  const stockMap = () => store.get("hs-stock", {});
+  const stockOf = id => { const map = stockMap(); return id in map ? map[id] : null; };
+  const available = id => stockOf(id) ?? Infinity;
+  const stockLog = () => store.get("hs-stock-log", []);
+  const LOW_STOCK = 5;
+  function writeStock(id, change, reason, ref = "", setTo = null) {
+    const map = stockMap();
+    const before = id in map ? map[id] : 0;
+    if (setTo === null && !(id in map) && !["입고"].includes(reason)) return;
+    const after = setTo !== null ? setTo : before + change;
+    map[id] = after;
+    store.set("hs-stock", map);
+    const product = find(id);
+    store.set("hs-stock-log", [{id: uid("S"), productId: id, name: product?.name || id, change: after - before, after, reason, ref, at: now()}, ...stockLog()].slice(0, 500));
+    applyStock();
+  }
+  function applyStock() {
+    const map = stockMap();
+    for (const product of products) if (product.id in map) { product.stock = map[product.id]; product.stockUnverified = false; }
+  }
+  function stockOut(order) {
+    for (const item of order.items) writeStock(item.id, -item.quantity, "판매", order.code);
+    order.stockOut = true;
+  }
+  function restoreStock(code, reason) {
+    const order = orders().find(o => o.code === code);
+    if (!order || !order.stockOut || order.stockRestored) return;
+    for (const item of order.items) writeStock(item.id, item.quantity, reason, code);
+    updateOrder(code, o => { o.stockRestored = true; });
+  }
+  function markSoldOut() {
+    for (const card of document.querySelectorAll(".deal-card[data-open], .promo-item[data-open]")) {
+      const left = stockOf(card.dataset.open);
+      card.classList.toggle("soldout", left !== null && left <= 0);
+    }
+  }
+
   // 서버가 있으면(로컬에서 start-shop.ps1로 실행) 기존 서버 기능, 없으면 이 시안 기능 사용
   let serverAvailable = false;
   fetch("/api/store").then(response => { serverAvailable = response.ok && (response.headers.get("content-type") || "").includes("json"); }).catch(() => {});
@@ -197,6 +236,8 @@
     calc();
     form.onsubmit = event => {
       event.preventDefault();
+      const short = lines.find(({product, quantity}) => quantity > available(product.id));
+      if (short) return flash(`${short.product.name}: 재고가 ${Math.max(0, available(short.product.id))}개 남아 있어요. 수량을 줄여 주세요.`);
       const f = Object.fromEntries(new FormData(form));
       const {coupon, couponAmount, points, total} = calc();
       const order = {
@@ -237,6 +278,7 @@
       if (order.pointsUsed) { member.points -= order.pointsUsed; member.pointLog = [{amount: -order.pointsUsed, reason: `주문 ${order.code} 사용`, at: now()}, ...(member.pointLog || [])]; }
       saveMember(member);
     }
+    stockOut(order);
     saveOrders([order, ...orders()]);
     cart.clear();
     updateCart();
@@ -344,7 +386,7 @@
         o.auto = false;
         setState(o, isCancel ? "취소완료" : "반품요청", o.reason);
       });
-      if (isCancel) refundBenefits(order, true);
+      if (isCancel) { refundBenefits(order, true); restoreStock(code, "주문 취소"); }
       renderMemberBar();
       showOrder(code);
       flash(isCancel ? "주문이 취소되었습니다. 결제 금액은 결제 수단으로 환불됩니다." : "반품 요청이 접수되었습니다. 회수 후 환불됩니다.");
@@ -520,12 +562,31 @@
       for (const b of panel.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", String(b === tab));
       for (const s of panel.querySelectorAll("[data-panel]")) s.hidden = s.dataset.panel !== tab.dataset.tab;
     };
-    // 바로 구매 버튼
+    // 재고 표시와 담기 제한
     const add = panel.querySelector("#add");
+    const left = stockOf(product.id);
+    if (left !== null) {
+      panel.querySelector(".detail .price, .detail .deal-price")?.insertAdjacentHTML("afterend",
+        `<p class="stock-line ${left <= 0 ? "out" : left <= LOW_STOCK ? "low" : ""}">${left <= 0 ? "품절 · 재입고 예정" : left <= LOW_STOCK ? `품절 임박! 재고 ${left}개` : `재고 ${left}개`}</p>`);
+    }
+    if (add) {
+      if (left !== null && left <= 0) for (const button of add.querySelectorAll("button")) button.disabled = true;
+      add.onsubmit = event => {
+        event.preventDefault();
+        const quantity = Number(new FormData(add).get("quantity")) || 1;
+        if ((cart.get(product.id) || 0) + quantity > available(product.id)) return flash(`재고가 ${Math.max(0, available(product.id))}개 남아 있어요.`);
+        cart.set(product.id, (cart.get(product.id) || 0) + quantity);
+        updateCart();
+        flash(`${product.name} ${quantity}개를 담았습니다.`);
+      };
+    }
+    // 바로 구매 버튼
     if (add && !add.querySelector("[data-buy-now]")) {
       add.insertAdjacentHTML("beforeend", ' <button type="button" class="primary" data-buy-now>바로 구매</button>');
+      if (left !== null && left <= 0) add.querySelector("[data-buy-now]").disabled = true;
       add.querySelector("[data-buy-now]").onclick = () => {
         const quantity = Number(new FormData(add).get("quantity")) || 1;
+        if ((cart.get(product.id) || 0) + quantity > available(product.id)) return flash(`재고가 ${Math.max(0, available(product.id))}개 남아 있어요.`);
         cart.set(product.id, (cart.get(product.id) || 0) + quantity);
         updateCart();
         showCheckout();
@@ -536,7 +597,9 @@
   // 상품 목록 카드에 별점 표시
   const baseRenderCatalog = renderCatalog;
   renderCatalog = function () {
+    applyStock();
     baseRenderCatalog();
+    markSoldOut();
     for (const button of document.querySelectorAll("#products [data-product]")) {
       const {list, average} = reviewStats(button.dataset.product);
       if (list.length) button.closest(".card")?.querySelector("h3")?.insertAdjacentHTML("afterend", `<p class="rating-line">${stars(Math.round(average))} <small>${average.toFixed(1)} (${list.length})</small></p>`);
@@ -637,12 +700,19 @@
     const today = new Date().toDateString();
     const todo = {입금확인: list.filter(o => o.state === "입금대기").length, 발송대기: list.filter(o => ["결제완료", "상품준비중"].includes(o.state)).length,
       반품요청: list.filter(o => o.state === "반품요청").length, 미답변문의: allQna.filter(q => !q.reply).length};
-    const tabs = {dashboard: "대시보드", orders: `주문 ${list.length}`, qna: `문의 ${allQna.length}`, reviews: `리뷰 ${allReviews.length}`, members: `회원 ${Object.keys(members()).length}`};
+    const map = stockMap();
+    const managed = products.filter(p => p.id in map);
+    const soldOut = managed.filter(p => map[p.id] <= 0);
+    const low = managed.filter(p => map[p.id] > 0 && map[p.id] <= LOW_STOCK);
+    const tabs = {dashboard: "대시보드", stock: `재고 ${managed.length}/${products.length}`, stocklog: "입출고 내역", orders: `주문 ${list.length}`, qna: `문의 ${allQna.length}`, reviews: `리뷰 ${allReviews.length}`, members: `회원 ${Object.keys(members()).length}`};
     const body = {
       dashboard: () => `<div class="admin-stats">
           <div><small>오늘 매출</small><strong>${money(paid.filter(o => new Date(o.created).toDateString() === today).reduce((s, o) => s + o.total, 0))}</strong></div>
           <div><small>누적 매출</small><strong>${money(paid.reduce((s, o) => s + o.total, 0))}</strong></div>
-          ${Object.entries(todo).map(([k, v]) => `<div class="${v ? "alert" : ""}"><small>${k}</small><strong>${v}건</strong></div>`).join("")}</div>
+          ${Object.entries(todo).map(([k, v]) => `<div class="${v ? "alert" : ""}"><small>${k}</small><strong>${v}건</strong></div>`).join("")}
+          <div class="${soldOut.length ? "alert" : ""}"><small>품절 상품</small><strong>${soldOut.length}개</strong></div>
+          <div class="${low.length ? "alert" : ""}"><small>재고 부족 (${LOW_STOCK}개 이하)</small><strong>${low.length}개</strong></div></div>
+          ${soldOut.length + low.length ? `<h3>확인이 필요한 재고</h3>${[...soldOut, ...low].map(p => `<div class="line"><span>${esc(p.name)}</span><strong>${map[p.id] <= 0 ? "품절" : map[p.id] + "개"}</strong></div>`).join("")}` : ""}
           <p class="note">주문 탭에서 입금 확인, 송장 입력, 상태 변경, 반품 승인을 할 수 있어요.</p>`,
       orders: () => list.map(o => `<article class="order-card"><div class="line"><b>${esc(o.code)} · ${esc(o.name)}</b><span class="state-badge">${esc(o.state)}</span></div>
           <p>${esc(o.items.map(i => `${i.name} × ${i.quantity}`).join(", "))}<br><small class="muted">${when(o.created)} · ${esc(o.method)} · ${money(o.total)}${o.reason ? ` · 사유: ${esc(o.reason)}` : ""}</small></p>
@@ -655,6 +725,20 @@
           <form class="admin-reply" data-id="${q.id}"><textarea name="reply" rows="2" placeholder="답변 입력">${esc(q.reply)}</textarea><button class="primary">답변 저장</button></form></article>`).join("") || "<p>문의가 없습니다.</p>",
       reviews: () => allReviews.map(r => `<article class="review">${stars(r.rating)} <small>${esc(r.productName)} · ${esc(r.name)} · ${day(r.at)}</small><p>${esc(r.text)}</p>${r.photo ? `<img src="${r.photo}" alt="">` : ""}
           <button type="button" data-mall="admin-hide-review" data-arg="${r.id}">리뷰 숨기기(삭제)</button></article>`).join("") || "<p>리뷰가 없습니다.</p>",
+      stock: () => `<p class="note">수입·입고한 수량을 등록하면 판매될 때 자동으로 빠지고, 주문 취소·반품 완료 때 자동으로 다시 들어옵니다. 등록하지 않은 상품은 ‘미관리’로 제한 없이 판매돼요.</p>
+          <input type="search" id="stockSearch" placeholder="상품명 검색" class="stock-search">
+          <div class="stock-table">${products.map(p => {
+            const qty = p.id in map ? map[p.id] : null;
+            const sold = stockLog().filter(l => l.productId === p.id && l.reason === "판매").reduce((s, l) => s - l.change, 0);
+            return `<form class="stock-row" data-id="${p.id}" data-name="${esc(p.name)}">
+              <span class="name">${esc(p.name)}<small>${qty === null ? "미관리" : `판매 누적 ${sold}개`}</small></span>
+              <b class="stock-qty ${qty === null ? "" : qty <= 0 ? "out" : qty <= LOW_STOCK ? "low" : ""}">${qty === null ? "–" : qty}</b>
+              <input type="number" name="amount" min="0" placeholder="수량" aria-label="${esc(p.name)} 입고 수량">
+              <button class="primary" name="mode" value="in">입고</button>
+              <button name="mode" value="set" title="실제 재고 수량으로 맞추기">재고 수정</button></form>`;
+          }).join("")}</div>`,
+      stocklog: () => `<div class="stock-log">${stockLog().slice(0, 150).map(l => `<div class="line"><span><b>${esc(l.reason)}</b> · ${esc(l.name)}<br><small class="muted">${when(l.at)}${l.ref ? ` · ${esc(l.ref)}` : ""}</small></span>
+          <strong style="color:${l.change < 0 ? "#e5162b" : "#16663d"}">${l.change > 0 ? "+" : ""}${l.change} → ${l.after}</strong></div>`).join("") || "<p>입출고 내역이 없습니다.</p>"}</div>`,
       members: () => Object.values(members()).map(m => `<div class="line"><span>${esc(m.name)} · ${esc(m.email)}<br><small class="muted">가입 ${day(m.joined)} · 적립금 ${money(m.points || 0)}</small></span></div>`).join("") || "<p>회원이 없습니다.</p>"
     };
     open(`<h2 id="dialogTitle">쇼핑몰 관리자</h2><p class="note">시안용 관리자 화면입니다. 실제 서비스에서는 관리자 로그인 뒤에만 열립니다.</p>
@@ -669,8 +753,29 @@
         if (f.tracking.trim()) o.tracking = f.tracking.trim();
         if (f.state !== o.state) { setState(o, f.state, "관리자 변경"); if (f.state === "결제완료") o.paidAt = now(); }
       });
+      if (f.state === "취소완료") restoreStock(form.dataset.code, "주문 취소");
+      if (f.state === "반품완료") restoreStock(form.dataset.code, "반품 입고");
       showAdmin("orders");
       flash("주문이 저장되었습니다.");
+    };
+    const stockSearch = panel.querySelector("#stockSearch");
+    if (stockSearch) stockSearch.oninput = () => {
+      const q = stockSearch.value.trim().toLowerCase();
+      for (const row of panel.querySelectorAll(".stock-row")) row.hidden = q && !row.dataset.name.toLowerCase().includes(q);
+    };
+    for (const form of panel.querySelectorAll(".stock-row")) form.onsubmit = event => {
+      event.preventDefault();
+      const mode = event.submitter?.value || "in";
+      const amount = Math.floor(Number(new FormData(form).get("amount")));
+      if (!(amount >= (mode === "set" ? 0 : 1))) return flash("수량을 입력해 주세요.");
+      if (mode === "in") writeStock(form.dataset.id, amount, "입고");
+      else writeStock(form.dataset.id, 0, "재고 수정(실사)", "", amount);
+      const scroll = panel.closest("dialog").scrollTop;
+      showAdmin("stock");
+      panel.closest("dialog").scrollTop = scroll;
+      if (stockSearch?.value) { const box = panel.querySelector("#stockSearch"); box.value = stockSearch.value; box.oninput(); }
+      flash(`${form.dataset.name}: ${mode === "in" ? `${amount}개 입고` : `재고 ${amount}개로 수정`} 완료`);
+      renderCatalog();
     };
     for (const form of panel.querySelectorAll(".admin-reply")) form.onsubmit = event => {
       event.preventDefault();
@@ -687,7 +792,12 @@
     logout: () => { store.set("hs-session", ""); renderMemberBar(); },
     mypage: arg => showMyPage(arg || "orders"), orders: showOrders, notice: showNotices, cs: showCustomerCenter,
     "close-scroll": () => { dialog.close(); setTimeout(() => document.querySelector("#promoArea")?.scrollIntoView({behavior: "smooth"}), 50); },
-    qty: (id, el) => { const q = (cart.get(id) || 0) + Number(el.dataset.step); if (q <= 0) cart.delete(id); else cart.set(id, Math.min(q, 999)); updateCart(); showMallCart(); },
+    qty: (id, el) => {
+      const q = (cart.get(id) || 0) + Number(el.dataset.step);
+      if (q > available(id)) { showMallCart(); return flash(`재고가 ${available(id)}개 남아 있어요.`); }
+      if (q <= 0) cart.delete(id); else cart.set(id, Math.min(q, 999));
+      updateCart(); showMallCart();
+    },
     remove: id => { cart.delete(id); updateCart(); showMallCart(); },
     checkout: showCheckout,
     "use-all-points": () => { const input = panel.querySelector("[name=points]"); input.value = input.max; input.dispatchEvent(new Event("input", {bubbles: true})); },
@@ -704,11 +814,11 @@
     },
     admin: arg => showAdmin(arg || "dashboard"),
     "admin-paid": code => { updateOrder(code, o => { o.auto = false; o.paidAt = now(); setState(o, "결제완료", "입금 확인"); }); showAdmin("orders"); },
-    "admin-return": code => { const o = updateOrder(code, o => { setState(o, "반품완료", "반품 승인·환불"); }); refundBenefits(o, false); renderMemberBar(); showAdmin("orders"); },
+    "admin-return": code => { const o = updateOrder(code, o => { setState(o, "반품완료", "반품 승인·환불"); }); refundBenefits(o, false); restoreStock(code, "반품 입고"); renderMemberBar(); showAdmin("orders"); },
     "admin-hide-review": id => { store.set("hs-reviews", reviews().filter(r => r.id !== id)); renderCatalog(); showAdmin("reviews"); },
     "admin-reset": () => {
-      for (const key of ["hs-orders", "hs-reviews", "hs-qna", "hs-members", "hs-session"]) localStorage.removeItem(key);
-      renderMemberBar(); renderCatalog(); showAdmin("dashboard"); flash("시안 데이터를 모두 지웠습니다.");
+      for (const key of ["hs-orders", "hs-reviews", "hs-qna", "hs-members", "hs-session", "hs-stock", "hs-stock-log"]) localStorage.removeItem(key);
+      location.reload();
     }
   };
   // 탈퇴는 한 번 더 누르게 해서 실수를 막음

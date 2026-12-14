@@ -593,3 +593,39 @@
 .coupon-ticket strong { white-space: nowrap; }
 .coupon-ticket small { color: #fff; opacity: 0.88; }
 .coupon-popup .coupon-ticket strong { font-size: 1.7rem; }
+
+/* ===== 재고 ===== */
+.stock-line { font-weight: 800; color: #16663d; margin: 0.3rem 0; }
+.stock-line.low { color: #e56b00; }
+.stock-line.out { color: #e5162b; }
+.soldout { position: relative; }
+.soldout img { filter: grayscale(1); opacity: 0.55; }
+.soldout::after {
+  content: "품절";
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  background: #17181c;
+  color: #fff;
+  font-weight: 900;
+  padding: 0.3rem 1rem;
+  border-radius: 8px;
+  letter-spacing: 0.2em;
+}
+.stock-search { width: 100%; margin: 0.4rem 0 0.6rem; }
+.stock-table { display: grid; gap: 0.35rem; }
+.stock-row { display: grid; grid-template-columns: 1fr 3.2rem 6.5rem auto auto; gap: 0.35rem; align-items: center; border-bottom: 1px solid #eeece6; padding: 0.35rem 0; }
+.stock-row[hidden] { display: none; }
+.stock-row .name { font-size: 0.88rem; line-height: 1.3; }
+.stock-row .name small { display: block; color: #6b6a66; }
+.stock-row .stock-qty { text-align: center; font-size: 1.05rem; }
+.stock-row .stock-qty.low { color: #e56b00; }
+.stock-row .stock-qty.out { color: #e5162b; }
+.stock-row input { width: 100%; }
+.stock-row button { padding: 0.4rem 0.55rem; font-size: 0.82rem; white-space: nowrap; }
+@media (max-width: 560px) {
+  .stock-row { grid-template-columns: 1fr 2.8rem; }
+  .stock-row input { grid-column: 1 / 2; }
+  .stock-row button { grid-column: auto; }
+}
