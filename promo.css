@@ -479,3 +479,7 @@
 @media (max-width: 760px) {
   .deal-section, .category-row, .accident-section { scroll-margin-top: 12.5rem; }
 }
+/* 휴대폰 메뉴 줄: 전체상품 오른쪽의 개인보호구·도로안전·용접안전 숨김 */
+@media (max-width: 760px) {
+  .product-nav .nav-group[aria-label="주요 카테고리"] [data-category]:not([data-category="전체"]) { display: none; }
+}
