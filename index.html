@@ -1271,19 +1271,10 @@
   }
   dialog > form[method="dialog"] .close {
     float: none;
-    width: 2.6rem;
-    height: 2.6rem;
-    padding: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    border: 0;
-    background: #17181c;
-    color: #fff;
-    font-size: 1.7rem;
-    line-height: 1;
-    box-shadow: 0 4px 14px rgba(23, 24, 28, 0.3);
-    transform: translate(0.9rem, -0.9rem);
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(23, 24, 28, 0.22);
+    padding: 0.5rem 1.1rem;
+    font-size: 0.95rem;
   }
 </style>
 </head>
@@ -1452,7 +1443,7 @@
   </footer>
 
   <dialog id="dialog" aria-labelledby="dialogTitle">
-    <form method="dialog"><button class="close" aria-label="닫기" title="닫기">&times;</button></form>
+    <form method="dialog"><button class="close" aria-label="닫기">닫기</button></form>
     <div id="panel"></div>
     <p id="status" role="status"></p>
   </dialog>
